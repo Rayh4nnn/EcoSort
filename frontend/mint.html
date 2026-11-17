@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mint Digital Card | EcoSort</title>
+
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mint.css">
+</head>
+<body>
+
+    <header class="mint-header">
+        <a href="index.html" class="mint-logo">Eco<span>Sort</span></a>
+
+        <nav class="mint-nav">
+            <a href="index.html">Beranda</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="wallet.html">Wallet</a>
+        </nav>
+    </header>
+
+    <main class="mint-container">
+
+        <section class="mint-heading">
+            <span class="mint-label">ERC-1155 INTEGRATION</span>
+            <h1>Mint Your Digital Card</h1>
+            <p>
+                Persiapkan kartu digital EcoSort untuk diterbitkan
+                ke jaringan blockchain.
+            </p>
+        </section>
+
+        <section class="mint-card">
+            <h2>Kartu yang akan diterbitkan</h2>
+
+            <div id="emptyCard" class="mint-empty" hidden>
+                Belum ada kartu yang dipilih.
+                Silakan pilih kartu dari halaman Galeri.
+            </div>
+
+            <div id="selectedCard" class="selected-card" hidden>
+                <img id="mintImage" src="" alt="Preview kartu">
+
+                <div class="selected-card-info">
+                    <span id="mintCategory" class="category-tag">-</span>
+                    <h3 id="mintDescription">-</h3>
+                    <p id="mintGuide">-</p>
+                    <small id="mintFileName">-</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="mint-card">
+            <h2>Wallet Information</h2>
+
+            <div class="mint-wallet-info">
+                <div>
+                    <span>Status Wallet</span>
+                    <strong id="mintWalletStatus">Belum terhubung</strong>
+                </div>
+
+                <div>
+                    <span>Wallet Address</span>
+                    <strong id="mintWalletAddress">-</strong>
+                </div>
+
+                <div>
+                    <span>Network</span>
+                    <strong id="mintNetwork">-</strong>
+                </div>
+            </div>
+
+            <button id="mintConnectButton" class="mint-connect-button">
+                Connect MetaMask
+            </button>
+        </section>
+
+        <section class="mint-card">
+            <h2>Smart Contract Status</h2>
+
+            <div class="contract-status">
+                <span class="status-dot" id="contractStatusDot"></span>
+                <div>
+                    <strong id="contractStatus">
+                        Smart Contract Belum Terhubung
+                    </strong>
+                    <p id="contractInfo">
+                        Alamat kontrak dan ABI ERC-1155 belum dikonfigurasi.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mint-metadata">
+                <div>
+                    <span>Standard</span>
+                    <strong>ERC-1155</strong>
+                </div>
+
+                <div>
+                    <span>IPFS Metadata</span>
+                    <strong id="ipfsBadge">Belum Terhubung</strong>
+                </div>
+
+                <div>
+                    <span>Token ID</span>
+                    <strong id="tokenIdBadge">Belum tersedia</strong>
+                </div>
+
+                <div id="editionInfoCol" hidden>
+                    <span>Sisa Kuota</span>
+                    <strong id="remainingBadge">-</strong>
+                </div>
+            </div>
+
+            <div id="contractAddressRow" style="margin-bottom: 20px; font-size: 13px; color: #64748b; background: #f8faf8; padding: 12px 16px; border-radius: 9px; border: 1px solid #edf1ed; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                <div>
+                    <span>Kontrak Sepolia:</span>
+                    <strong id="contractAddressDisplay" style="font-family: monospace; color: #2d4534; margin-left: 6px;">-</strong>
+                </div>
+                <a id="contractEtherscanLink" href="#" target="_blank" rel="noopener noreferrer" style="color: #4a9b61; font-weight: 600; text-decoration: none;" hidden>
+                    Buka di Etherscan ↗
+                </a>
+            </div>
+
+            <button id="mintButton" class="mint-button" disabled>
+                Mint Digital Card
+            </button>
+            
+            <a href="metadata.html" id="metadataLink" class="metadata-back">
+                Persiapkan Metadata IPFS →
+            </a>
+
+            <p class="mint-notice" id="mintNotice">
+                Pilih kartu yang disetujui dan hubungkan MetaMask terlebih dahulu.
+            </p>
+
+            <div id="mintResult" class="mint-result" hidden>
+                <h3 id="resultHeading">Transaksi Berhasil!</h3>
+
+                <p id="resultSubheading">
+                    Transaksi telah dikonfirmasi di blockchain Ethereum Sepolia.
+                </p>
+
+                <div class="mint-result-info">
+                    <div>
+                        <span>Status</span>
+                        <strong id="resultStatus">-</strong>
+                    </div>
+
+                    <div>
+                        <span id="resultTokenLabel">Token ID</span>
+                        <strong id="resultTokenId">-</strong>
+                    </div>
+
+                    <div id="editionNumberRow" hidden>
+                        <span>Edisi Ke-</span>
+                        <strong id="resultEditionNumber">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Wallet Address</span>
+                        <strong id="resultWallet">-</strong>
+                    </div>
+
+                    <div style="grid-column: 1 / -1;">
+                        <span>Transaksi Blockchain</span>
+                        <strong id="resultTxHash">
+                            <a id="txEtherscanLink" href="#" target="_blank" rel="noopener noreferrer" style="color: #39864e; text-decoration: underline;">
+                                Lihat Transaksi di Etherscan ↗
+                            </a>
+                        </strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <a href="galeri.html" class="back-gallery">
+            ← Kembali ke Galeri
+        </a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3.js"></script>
+    <script src="js/mint.js"></script>
+</body>
+</html>

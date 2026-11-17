@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Card Preview | EcoSort</title>
+    <link rel="stylesheet" href="css/kartu.css">
+</head>
+<body>
+
+    <header class="dc-header">
+        <a href="index.html" class="dc-logo">
+            <span class="dc-logo-icon">♻</span>
+            EcoSort
+        </a>
+
+        <a href="review.html" class="dc-back">← Kembali ke Review</a>
+    </header>
+
+    <a href="mint.html" class="hr-primary-button">
+    Persiapkan Minting →
+    </a>
+
+    <main class="dc-container">
+
+        <section class="dc-heading">
+            <span class="dc-label">DIGITAL COLLECTION</span>
+            <h1>Digital Card Preview</h1>
+            <p>
+                Berikut adalah preview kartu digital berdasarkan hasil
+                kurasi yang telah dilakukan.
+            </p>
+        </section>
+
+        <div class="dc-demo-notice">
+            <span>DEMO PREVIEW</span>
+            <p>
+                Kartu ini belum diterbitkan ke blockchain.
+                IPFS dan smart contract belum terhubung.
+            </p>
+        </div>
+
+        <section class="dc-content">
+
+            <!-- VISUAL KARTU -->
+            <div class="dc-card-section">
+
+                <div class="dc-card" id="digitalCard">
+
+                    <div class="dc-card-top">
+                        <span class="dc-card-brand">♻ EcoSort</span>
+                        <span class="dc-card-number">DIGITAL CARD</span>
+                    </div>
+
+                    <div class="dc-image-wrapper">
+                        <img
+                            id="cardImage"
+                            src=""
+                            alt="Gambar sampah"
+                        >
+                        <div id="cardImagePlaceholder">
+                            Gambar belum tersedia
+                        </div>
+                    </div>
+
+                    <div class="dc-card-info">
+                        <span class="dc-category" id="cardCategory">
+                            KATEGORI
+                        </span>
+
+                        <h2 id="cardTitle">Nama Sampah</h2>
+
+                        <p id="cardDescription">
+                            Deskripsi sampah akan ditampilkan di sini.
+                        </p>
+                    </div>
+
+                    <div class="dc-card-footer">
+                        <span>ECOSORT COLLECTION</span>
+                        <span>NOT MINTED</span>
+                    </div>
+
+                </div>
+
+                <p class="dc-card-caption">
+                    Tampilan visual kartu digital EcoSort
+                </p>
+
+            </div>
+
+            <!-- DETAIL KARTU -->
+            <div class="dc-detail-section">
+
+                <h2>Informasi Kartu</h2>
+                <p class="dc-detail-subtitle">
+                    Informasi berdasarkan hasil kurasi.
+                </p>
+
+                <div class="dc-detail-item">
+                    <span>Nama File</span>
+                    <strong id="detailFileName">-</strong>
+                </div>
+
+                <div class="dc-detail-item">
+                    <span>Kategori Final</span>
+                    <strong id="detailCategory">-</strong>
+                </div>
+
+                <div class="dc-detail-item">
+                    <span>Deskripsi</span>
+                    <p id="detailDescription">-</p>
+                </div>
+
+                <div class="dc-detail-item">
+                    <span>Panduan Pemilahan</span>
+                    <p id="detailGuide">-</p>
+                </div>
+
+                <div class="dc-detail-item">
+                    <span>Status Kurasi</span>
+                    <strong class="dc-status" id="detailStatus">
+                        Belum tersedia
+                    </strong>
+                </div>
+
+                <div class="dc-metadata">
+                    <h3>Blockchain Metadata</h3>
+
+                    <div class="dc-metadata-row">
+                        <span>Token Standard</span>
+                        <strong>ERC-1155</strong>
+                    </div>
+
+                    <div class="dc-metadata-row">
+                        <span>Storage</span>
+                        <strong>IPFS (Belum Terhubung)</strong>
+                    </div>
+
+                    <div class="dc-metadata-row">
+                        <span>Token ID</span>
+                        <strong>Belum tersedia</strong>
+                    </div>
+
+                    <div class="dc-metadata-row">
+                        <span>IPFS CID</span>
+                        <strong>Belum tersedia</strong>
+                    </div>
+                </div>
+
+                <div class="dc-actions">
+                    <a href="index.html" class="dc-primary-button">
+                        Kembali ke Beranda
+                    </a>
+
+                    <button id="downloadButton" class="dc-secondary-button">
+                        Unduh Preview Kartu
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="dc-footer">
+        <p>© 2026 EcoSort. Small Actions, Greener Future.</p>
+    </footer>
+
+            <!-- Library untuk mengubah HTML menjadi gambar PNG -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+        <!-- JavaScript EcoSort -->
+        <script src="js/kartu.js"></script>
+</body>
+</html>

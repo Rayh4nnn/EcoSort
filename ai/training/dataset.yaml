@@ -1,0 +1,21 @@
+# dataset.yaml — Konfigurasi dataset EcoSort
+# Petakan kelas TACO / TrashNet / Roboflow ke 3 kelas EcoSort
+
+path: ./data          # direktori root dataset (relatif terhadap file ini)
+train: images/train
+val:   images/val
+test:  images/test
+
+nc: 3
+names:
+  0: organik
+  1: plastik
+  2: kertas
+
+# Pemetaan kelas sumber → kelas EcoSort
+# TACO: food_waste, garden_waste → organik
+#       plastic_bag, plastic_bottle, plastic_cup, plastic_lid → plastik
+#       paper, cardboard, newspaper → kertas
+# TrashNet: compost → organik; plastic → plastik; paper, cardboard → kertas
+# Kelas TACO lain (glass, metal, e-waste) → diabaikan dalam versi ini
+

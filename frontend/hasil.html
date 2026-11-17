@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Klasifikasi | EcoSort</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/hasil.css">
+    <link rel="stylesheet" href="css/hasil-ai.css">
+</head>
+<body>
+
+    <header class="hr-navbar">
+        <a href="index.html" class="hr-logo">
+            <span class="hr-logo-icon">E</span>
+            <span>EcoSort.</span>
+        </a>
+
+        <a href="klasifikasi.html" class="hr-back-link">
+            ← Kembali ke Upload
+        </a>
+    </header>
+
+    <main class="hr-main">
+
+        <section class="hr-heading">
+            <span class="hr-eyebrow">CLASSIFICATION RESULT</span>
+            <h1>Hasil <span>Klasifikasi</span></h1>
+            <p>
+                Berikut adalah gambar yang kamu kirim untuk proses
+                identifikasi sampah menggunakan teknologi AI.
+            </p>
+        </section>
+
+        <section class="hr-result-layout">
+
+            <!-- IMAGE -->
+            <div class="hr-image-card">
+                <div class="hr-card-title">
+                    <h2>Gambar Sampah</h2>
+                    <span class="hr-image-badge">Uploaded Image</span>
+                </div>
+
+                <div class="hr-image-container" id="imageContainer">
+                    <img
+                        id="resultImage"
+                        src=""
+                        alt="Gambar sampah yang diunggah"
+                        hidden
+                    >
+
+                    <div class="hr-ai-boxes" id="boxLayer" aria-hidden="true"></div>
+
+                    <div class="hr-empty-image" id="emptyImage">
+                        <span>!</span>
+                        <p>Gambar tidak ditemukan.</p>
+                    </div>
+                </div>
+
+                <div class="hr-ai-legend" id="detectionList" hidden></div>
+
+                <div class="hr-file-detail">
+                    <span>Nama File</span>
+                    <strong id="resultFileName">Tidak tersedia</strong>
+                </div>
+            </div>
+
+            <!-- PREDICTION -->
+            <div class="hr-prediction-card">
+
+                <div class="hr-card-title">
+                    <h2>Prediksi AI</h2>
+                    <span class="hr-pending-badge" id="statusBadge">
+                        Menganalisis...
+                    </span>
+                </div>
+
+                <!-- Loading -->
+                <div class="hr-pending-content" id="loadingState">
+                    <div class="hr-ai-icon">
+                        <span>AI</span>
+                    </div>
+                    <div class="hr-ai-spinner" aria-hidden="true"></div>
+                    <h3>Sedang Menganalisis</h3>
+                    <p>Model AI sedang mengenali jenis sampah pada gambar. Mohon tunggu sebentar.</p>
+                </div>
+
+                <!-- Error -->
+                <div class="hr-pending-content" id="errorState" hidden>
+                    <div class="hr-ai-icon">
+                        <span>!</span>
+                    </div>
+                    <h3 id="errorTitle">Analisis Gagal</h3>
+                    <p id="errorMessage">-</p>
+                    <button type="button" class="hr-ai-retry" id="retryButton">Coba Lagi</button>
+                </div>
+
+                <!-- Result -->
+                <div id="resultState" hidden>
+
+                    <div class="hr-ai-mock" id="mockNotice" hidden>
+                        Mode demo: hasil ini simulasi karena model AI asli belum dipasang.
+                    </div>
+
+                    <div class="hr-ai-summary">
+                        <span class="hr-ai-chip" id="categoryChip">-</span>
+                        <strong id="confidenceBig">-</strong>
+                    </div>
+
+                    <div class="hr-prediction-details">
+
+                        <div class="hr-detail-row">
+                            <span>Kategori Sampah</span>
+                            <strong id="predCategory">-</strong>
+                        </div>
+
+                        <div class="hr-detail-row">
+                            <span>Confidence Score</span>
+                            <strong id="predConfidence">-</strong>
+                        </div>
+
+                        <div class="hr-detail-row">
+                            <span>Model Deteksi</span>
+                            <strong id="modelDetector">-</strong>
+                        </div>
+
+                        <div class="hr-detail-row">
+                            <span>Model CNN</span>
+                            <strong id="modelClassifier">-</strong>
+                        </div>
+
+                        <div class="hr-detail-row">
+                            <span>Kesepakatan Model</span>
+                            <strong id="predAgreement">-</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="hr-ai-scores" id="scoreList"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXPLANATION -->
+        <section class="hr-ai-explain" id="explainSection" hidden>
+
+            <div class="hr-ai-explain-head">
+                <div>
+                    <span class="hr-eyebrow">EDUCATION</span>
+                    <h2>Penjelasan &amp; Panduan Pemilahan</h2>
+                </div>
+                <span class="hr-ai-source" id="explainSource">-</span>
+            </div>
+
+            <div class="hr-ai-explain-grid">
+
+                <article>
+                    <h3>Deskripsi</h3>
+                    <p id="explainDescription">-</p>
+                </article>
+
+                <article>
+                    <h3>Cara Memilah</h3>
+                    <div id="explainGuide">-</div>
+                </article>
+
+                <article>
+                    <h3>Dampak Lingkungan</h3>
+                    <p id="explainImpact">-</p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- NEXT PROCESS -->
+        <section class="hr-next-section">
+
+            <div>
+                <span class="hr-eyebrow">NEXT PROCESS</span>
+                <h2>Langkah Selanjutnya</h2>
+                <p>
+                    Setelah hasil prediksi tersedia, gambar akan
+                    melalui proses review dan kurasi oleh kurator.
+                </p>
+            </div>
+
+            <div class="hr-next-card">
+                <div class="hr-next-icon">03</div>
+
+                <div class="hr-next-text">
+                    <h3>Review & Curate</h3>
+                    <p>
+                        Kurator memeriksa gambar dan menetapkan
+                        label final sebelum kartu digital diterbitkan.
+                    </p>
+                </div>
+
+                <span class="hr-next-status" id="nextStatus">Menunggu hasil</span>
+            </div>
+
+        </section>
+
+
+        <div class="hr-actions">
+            <a href="klasifikasi.html" class="hr-secondary-button">
+                Upload Gambar Lain
+            </a>
+
+            <a href="review.html" class="hr-primary-button">
+                Lanjut ke Review & Curate →
+            </a>
+        </div>
+
+
+    </main>
+
+    <footer class="hr-footer">
+        <p>© 2026 EcoSort. Small Actions, Greener Future.</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/hasil.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klasifikasi Sampah | EcoSort</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/klasifikasi.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="ks-navbar">
+        <a href="index.html" class="ks-logo">
+            <span class="ks-logo-icon">E</span>
+            <span>EcoSort.</span>
+        </a>
+
+        <a href="index.html" class="ks-back-link">
+            <span>←</span> Kembali ke Beranda
+        </a>
+    </header>
+
+    <main class="ks-main">
+
+        <!-- PAGE INTRO -->
+        <section class="ks-intro">
+            <span class="ks-eyebrow">AI WASTE CLASSIFICATION</span>
+            <h1>Kenali Sampahmu, <span>Mulai dari Sini.</span></h1>
+            <p>
+                Unggah gambar sampah untuk mengetahui kategori dan
+                informasi pemilahan melalui teknologi AI.
+            </p>
+        </section>
+
+        <!-- UPLOAD CARD -->
+        <section class="ks-upload-card">
+
+            <div class="ks-card-heading">
+                <div>
+                    <span class="ks-step-label">LANGKAH 01</span>
+                    <h2>Upload Gambar Sampah</h2>
+                    <p>Pilih gambar sampah yang ingin kamu klasifikasikan.</p>
+                </div>
+
+                <div class="ks-upload-icon">↑</div>
+            </div>
+
+            <!-- DROP ZONE -->
+            <div class="ks-dropzone" id="dropzone">
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                    hidden
+                >
+
+                <div class="ks-upload-content" id="uploadContent">
+                    <div class="ks-cloud-icon">
+                        <span>↑</span>
+                    </div>
+
+                    <h3>Drag & Drop gambar di sini</h3>
+
+                    <p>atau pilih gambar dari perangkat kamu</p>
+
+                    <button
+                        type="button"
+                        class="ks-select-button"
+                        id="selectImageButton"
+                    >
+                        Pilih Gambar
+                    </button>
+
+                    <span class="ks-file-info">
+                        Format JPG, JPEG, PNG · Maksimal 5 MB
+                    </span>
+                </div>
+
+                <!-- IMAGE PREVIEW -->
+                <div class="ks-preview-content" id="previewContent" hidden>
+                    <img
+                        src=""
+                        alt="Preview gambar sampah"
+                        id="imagePreview"
+                    >
+
+                    <div class="ks-preview-info">
+                        <div>
+                            <strong id="fileName">nama-gambar.jpg</strong>
+                            <span id="fileSize">0 KB</span>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="ks-remove-button"
+                            id="removeImageButton"
+                        >
+                            Hapus Gambar
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="ks-error-message" id="errorMessage" role="alert"></p>
+
+            <!-- INFORMATION -->
+            <div class="ks-upload-note">
+                <span class="ks-note-icon">i</span>
+                <p>
+                    Pastikan gambar terlihat jelas dan objek sampah
+                    tidak tertutup agar proses klasifikasi dapat
+                    berjalan dengan lebih baik.
+                </p>
+            </div>
+
+            <!-- ACTION -->
+            <div class="ks-action-area">
+                <div class="ks-selected-status" id="selectedStatus">
+                    Belum ada gambar yang dipilih
+                </div>
+
+                <button
+                    type="button"
+                    class="ks-analyze-button"
+                    id="analyzeButton"
+                    disabled
+                >
+                    Mulai Klasifikasi
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div class="ks-backend-notice" id="backendNotice" hidden>
+                <strong>Backend AI belum terhubung.</strong>
+                <p>
+                    Fitur upload dan preview sudah berjalan. Proses
+                    prediksi CNN akan aktif setelah frontend terhubung
+                    dengan backend klasifikasi.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- CATEGORY INFORMATION -->
+        <section class="ks-category-section">
+            <div class="ks-category-heading">
+                <span class="ks-eyebrow">KATEGORI SAMPAH</span>
+                <h2>Tiga Kategori yang Akan Dikenali</h2>
+                <p>
+                    EcoSort menggunakan tiga kategori utama dalam
+                    proses klasifikasi gambar.
+                </p>
+            </div>
+
+            <div class="ks-category-grid">
+
+                <article class="ks-category-card">
+                    <div class="ks-category-symbol ks-organic">O</div>
+                    <h3>Organik</h3>
+                    <p>
+                        Sampah yang berasal dari bahan alami dan
+                        dapat terurai secara biologis.
+                    </p>
+                </article>
+
+                <article class="ks-category-card">
+                    <div class="ks-category-symbol ks-plastic">P</div>
+                    <h3>Plastik</h3>
+                    <p>
+                        Sampah berbahan plastik yang dapat
+                        dipilah untuk proses daur ulang.
+                    </p>
+                </article>
+
+                <article class="ks-category-card">
+                    <div class="ks-category-symbol ks-paper">K</div>
+                    <h3>Kertas</h3>
+                    <p>
+                        Sampah berbahan kertas dan karton yang
+                        dapat dikumpulkan untuk didaur ulang.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="ks-footer">
+        <p>© 2026 EcoSort. Small Actions, Greener Future.</p>
+    </footer>
+
+    <script src="js/klasifikasi.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+# requirements-ai.txt
+# Install HANYA setelah model YOLO dan CNN selesai dilatih (Tahap 6).
+# Mode MOCK tidak memerlukan paket di bawah ini.
+ultralytics>=8.2.0
+torch>=2.2.0
+torchvision>=0.17.0
+

@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review & Curate | EcoSort</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/review.css">
+</head>
+<body>
+
+    <header class="rv-navbar">
+        <a href="index.html" class="rv-logo">
+            <span class="rv-logo-icon">E</span>
+            <span>EcoSort.</span>
+        </a>
+
+        <a href="hasil.html" class="rv-back-link">
+            ← Kembali ke Hasil
+        </a>
+    </header>
+
+    <main class="rv-main">
+
+        <section class="rv-heading">
+            <span class="rv-eyebrow">CURATOR WORKSPACE</span>
+            <h1>Review <span>& Curate</span></h1>
+            <p>
+                Periksa gambar, tentukan kategori final, dan lengkapi
+                informasi sebelum kartu digital diterbitkan.
+            </p>
+        </section>
+
+        <!-- KOTAK AKSES KURATOR -->
+        <section class="rv-panel" id="curatorAccessBox" style="margin-bottom: 22px; padding: 20px 24px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <span class="rv-eyebrow" style="display: block; margin-bottom: 4px;">AKSES KURATOR</span>
+                    <h2 id="curatorStatusTitle" style="margin: 0 0 6px; font-size: 17px;">Memeriksa Dompet Kurator...</h2>
+                    <p id="curatorStatusMessage" style="margin: 0; color: var(--rv-muted); font-size: 13px; line-height: 1.6;">
+                        Sedang memeriksa status koneksi MetaMask dan otorisasi kurator...
+                    </p>
+                </div>
+                <div>
+                    <button type="button" id="connectWalletBtn" class="rv-approve-button" style="display: none; padding: 10px 18px; font-size: 12px;">
+                        Connect MetaMask
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMAGE AND AI RECOMMENDATION -->
+
+        <section class="rv-review-layout">
+
+            <div class="rv-panel">
+                <div class="rv-panel-heading">
+                    <div>
+                        <span class="rv-step">01</span>
+                        <h2>Gambar yang Ditinjau</h2>
+                    </div>
+                </div>
+
+                <div class="rv-image-box">
+                    <img id="reviewImage" src="" alt="Gambar sampah" hidden>
+
+                    <div id="reviewEmptyImage" class="rv-empty-image">
+                        <span>!</span>
+                        <p>Belum ada gambar yang diteruskan.</p>
+                    </div>
+                </div>
+
+                <div class="rv-file-info">
+                    <span>Nama File</span>
+                    <strong id="reviewFileName">Tidak tersedia</strong>
+                </div>
+            </div>
+
+            <div class="rv-panel" id="aiRecommendationPanel">
+                <div class="rv-panel-heading">
+                    <div>
+                        <span class="rv-step">02</span>
+                        <h2>Rekomendasi AI</h2>
+                    </div>
+                    <span id="aiStatusBadge" class="rv-pending">Belum Ada Hasil</span>
+                </div>
+
+                <!-- Keadaan Kosong (Bila tidak ada hasil AI) -->
+                <div id="aiEmptyPlaceholder" class="rv-ai-placeholder">
+                    <div class="rv-ai-symbol">AI</div>
+                    <h3>Rekomendasi AI Belum Tersedia</h3>
+                    <p>
+                        Hasil analisis AI untuk gambar ini belum tersedia atau gambar baru belum dianalisis.
+                    </p>
+                </div>
+
+                <!-- Keadaan Berisi (Dinamis dari ecosortAI) -->
+                <div id="aiContentBox" hidden>
+                    <div class="rv-ai-detail">
+                        <div>
+                            <span>Kategori Prediksi</span>
+                            <strong id="aiCategoryText">-</strong>
+                        </div>
+                        <div>
+                            <span>Confidence Score</span>
+                            <strong id="aiConfidenceText">-</strong>
+                        </div>
+                        <div>
+                            <span>Kesepakatan YOLO & CNN</span>
+                            <strong id="aiAgreementText">-</strong>
+                        </div>
+                        <div id="aiMockNoticeRow" hidden>
+                            <span>Mode AI</span>
+                            <strong id="aiMockBadge" style="color: #946d20;">Mode Simulasi (Mock AI)</strong>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 18px; text-align: right;">
+                        <button type="button" id="reapplyAiBtn" class="rv-reject-button" style="padding: 9px 14px; font-size: 11px;">
+                            🔄 Terapkan Ulang Rekomendasi AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- FINAL CATEGORY -->
+
+        <section class="rv-panel rv-form-panel">
+
+            <div class="rv-panel-heading">
+                <div>
+                    <span class="rv-step">03</span>
+                    <h2>Tentukan Kategori Final</h2>
+                    <p>Pilih kategori yang sesuai dengan gambar.</p>
+                </div>
+            </div>
+
+            <div class="rv-category-options">
+
+                <label class="rv-category-option">
+                    <input type="radio" name="category" value="Organik">
+
+                    <span class="rv-category-icon rv-organic">O</span>
+
+                    <span class="rv-category-text">
+                        <strong>Organik</strong>
+                        <small>Sampah dari bahan alami.</small>
+                    </span>
+                </label>
+
+                <label class="rv-category-option">
+                    <input type="radio" name="category" value="Plastik">
+
+                    <span class="rv-category-icon rv-plastic">P</span>
+
+                    <span class="rv-category-text">
+                        <strong>Plastik</strong>
+                        <small>Sampah berbahan plastik.</small>
+                    </span>
+                </label>
+
+                <label class="rv-category-option">
+                    <input type="radio" name="category" value="Kertas">
+
+                    <span class="rv-category-icon rv-paper">K</span>
+
+                    <span class="rv-category-text">
+                        <strong>Kertas</strong>
+                        <small>Sampah berbahan kertas.</small>
+                    </span>
+                </label>
+
+            </div>
+
+            <p class="rv-error" id="categoryError" role="alert"></p>
+
+            <!-- EDUCATION INFORMATION -->
+
+            <div class="rv-field-group">
+                <label for="wasteDescription">Deskripsi Sampah</label>
+                <textarea
+                    id="wasteDescription"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Tuliskan penjelasan mengenai jenis sampah ini..."
+                ></textarea>
+            </div>
+
+            <div class="rv-field-group">
+                <label for="sortingGuide">Panduan Pemilahan</label>
+                <textarea
+                    id="sortingGuide"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Tuliskan cara memilah dan menangani sampah ini..."
+                ></textarea>
+            </div>
+
+            <div class="rv-field-group">
+                <label for="curatorNote">Catatan Kurator (Opsional)</label>
+                <textarea
+                    id="curatorNote"
+                    rows="2"
+                    maxlength="500"
+                    placeholder="Tambahkan catatan jika diperlukan..."
+                ></textarea>
+            </div>
+
+        </section>
+
+        <!-- REVIEW SUMMARY -->
+
+        <section class="rv-panel rv-summary-panel">
+
+            <div class="rv-panel-heading">
+                <div>
+                    <span class="rv-step">04</span>
+                    <h2>Ringkasan Kurasi</h2>
+                </div>
+            </div>
+
+            <div class="rv-summary-content">
+                <div class="rv-summary-row">
+                    <span>Kategori Final</span>
+                    <strong id="summaryCategory">Belum dipilih</strong>
+                </div>
+
+                <div class="rv-summary-row">
+                    <span>Deskripsi</span>
+                    <strong id="summaryDescription">Belum diisi</strong>
+                </div>
+
+                <div class="rv-summary-row">
+                    <span>Panduan Pemilahan</span>
+                    <strong id="summaryGuide">Belum diisi</strong>
+                </div>
+
+                <div class="rv-summary-row">
+                    <span>Status Kurasi</span>
+                    <strong id="summaryStatus">Menunggu pemeriksaan</strong>
+                </div>
+            </div>
+
+            <p class="rv-feedback" id="reviewFeedback" role="status"></p>
+
+            <div class="rv-action-buttons">
+                <button type="button" class="rv-reject-button" id="rejectButton">
+                    Tolak Pengajuan
+                </button>
+
+                <button type="button" class="rv-approve-button" id="approveButton">
+                    Setujui Kurasi
+                    <span>→</span>
+                </button>
+            </div>
+
+            <div id="approvedLinksGroup" style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap;">
+                <a
+                    href="galeri.html"
+                    id="galleryLink"
+                    class="rv-reject-button"
+                    style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+                    hidden
+                >
+                    Buka Galeri →
+                </a>
+                <a
+                    href="kartu.html"
+                    id="previewCardLink"
+                    class="rv-approve-button"
+                    style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;"
+                    hidden
+                >
+                    Lihat Preview Kartu →
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rv-footer">
+        <p>© 2026 EcoSort. Small Actions, Greener Future.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3.js"></script>
+    <script src="js/galeri-storage.js"></script>
+    <script src="js/review.js"></script>
+
+</body>
+</html>

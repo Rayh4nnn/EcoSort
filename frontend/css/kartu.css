@@ -1,0 +1,393 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f4;
+    color: #26352b;
+}
+
+.dc-header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e8ece7;
+}
+
+.dc-logo {
+    text-decoration: none;
+    color: #244c34;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.dc-logo-icon {
+    color: #4b9b62;
+    margin-right: 7px;
+}
+
+.dc-back {
+    text-decoration: none;
+    color: #526458;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dc-back:hover {
+    color: #2d8148;
+}
+
+.dc-container {
+    max-width: 1150px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+.dc-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.dc-label {
+    color: #47945a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dc-heading h1 {
+    font-size: 36px;
+    margin: 12px 0;
+    color: #244c34;
+}
+
+.dc-heading p {
+    color: #77827a;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.dc-demo-notice {
+    background: #fff8e8;
+    border: 1px solid #f1dfb7;
+    border-radius: 12px;
+    padding: 17px 20px;
+    margin-bottom: 40px;
+}
+
+.dc-demo-notice span {
+    display: inline-block;
+    color: #a16c1b;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.dc-demo-notice p {
+    color: #786440;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dc-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.dc-card-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.dc-card {
+    width: 100%;
+    max-width: 390px;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 22px;
+    overflow: hidden;
+    border: 1px solid #e1e9df;
+    box-shadow: 0 15px 40px rgba(37, 73, 45, 0.12);
+}
+
+.dc-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.dc-card-brand {
+    font-size: 17px;
+    font-weight: 800;
+    color: #28633c;
+}
+
+.dc-card-number {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #829087;
+    font-weight: 700;
+}
+
+.dc-image-wrapper {
+    height: 240px;
+    border-radius: 15px;
+    background: #edf3eb;
+    overflow: hidden;
+    position: relative;
+}
+
+.dc-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+#cardImagePlaceholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #89958a;
+    font-size: 13px;
+}
+
+.dc-card-info {
+    padding: 20px 3px;
+}
+
+.dc-category {
+    display: inline-block;
+    background: #e7f4e9;
+    color: #32834a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 7px 12px;
+    border-radius: 30px;
+}
+
+.dc-card-info h2 {
+    font-size: 23px;
+    margin: 12px 0 8px;
+    color: #294b34;
+}
+
+.dc-card-info p {
+    color: #7b867d;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+}
+
+.dc-card-footer {
+    border-top: 1px solid #e9eee8;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #829087;
+    font-weight: 800;
+}
+
+.dc-card-caption {
+    color: #89938b;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+.dc-detail-section h2 {
+    font-size: 25px;
+    color: #244c34;
+    margin-bottom: 8px;
+}
+
+.dc-detail-subtitle {
+    color: #879087;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.dc-detail-item {
+    padding: 17px 0;
+    border-bottom: 1px solid #e4eae3;
+}
+
+.dc-detail-item span {
+    display: block;
+    color: #879087;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.dc-detail-item strong {
+    color: #344a39;
+    font-size: 14px;
+}
+
+.dc-detail-item p {
+    color: #526257;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.dc-status {
+    color: #34834a !important;
+}
+
+.dc-metadata {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 14px;
+    margin-top: 25px;
+    border: 1px solid #e5ebe4;
+}
+
+.dc-metadata h3 {
+    color: #315a3c;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+.dc-metadata-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0ec;
+}
+
+.dc-metadata-row:last-child {
+    border-bottom: none;
+}
+
+.dc-metadata-row span {
+    color: #879087;
+    font-size: 12px;
+}
+
+.dc-metadata-row strong {
+    color: #435b48;
+    font-size: 12px;
+    text-align: right;
+}
+
+.dc-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.dc-primary-button,
+.dc-secondary-button {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.dc-primary-button {
+    background: #327b46;
+    color: #ffffff;
+    border: none;
+}
+
+.dc-primary-button:hover {
+    background: #245f36;
+}
+
+.dc-secondary-button {
+    background: #ffffff;
+    color: #327b46;
+    border: 1px solid #327b46;
+}
+
+.dc-secondary-button:hover {
+    background: #edf5ee;
+}
+
+.dc-footer {
+    text-align: center;
+    padding: 25px;
+    background: #ffffff;
+    color: #89938b;
+    font-size: 12px;
+    border-top: 1px solid #e8ece7;
+}
+
+@media (max-width: 850px) {
+    .dc-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .dc-heading h1 {
+        font-size: 29px;
+    }
+
+    .dc-card {
+        max-width: 420px;
+    }
+}
+
+@media (max-width: 500px) {
+    .dc-header {
+        padding: 0 5%;
+    }
+
+    .dc-logo {
+        font-size: 20px;
+    }
+
+    .dc-back {
+        font-size: 12px;
+    }
+
+    .dc-container {
+        margin: 40px auto;
+        padding: 0 17px;
+    }
+
+    .dc-heading h1 {
+        font-size: 26px;
+    }
+
+    .dc-card {
+        padding: 17px;
+    }
+
+    .dc-image-wrapper {
+        height: 210px;
+    }
+
+    .dc-metadata-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .dc-metadata-row strong {
+        text-align: left;
+    }
+}

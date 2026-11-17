@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet | EcoSort</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/wallet.css">
+</head>
+<body>
+
+    <header class="wallet-header">
+        <a href="index.html" class="wallet-logo">Eco<span>Sort</span></a>
+
+        <nav class="wallet-nav">
+            <a href="index.html">Beranda</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="wallet.html" class="active">Wallet</a>
+        </nav>
+    </header>
+
+    <main class="wallet-container">
+        <section class="wallet-intro">
+            <span class="wallet-label">BLOCKCHAIN INTEGRATION</span>
+            <h1>Connect Your Wallet</h1>
+            <p>
+                Hubungkan wallet MetaMask untuk mempersiapkan
+                penerbitan kartu digital EcoSort ke blockchain.
+            </p>
+        </section>
+
+        <section class="wallet-card">
+            <div class="wallet-icon">◈</div>
+
+            <h2>MetaMask Wallet</h2>
+            <p class="wallet-description">
+                Hubungkan wallet MetaMask untuk melihat informasi
+                akun dan jaringan blockchain yang digunakan.
+            </p>
+
+            <button id="connectWallet" class="wallet-button">
+                Connect MetaMask
+            </button>
+
+            <button id="disconnectWallet" class="wallet-disconnect" hidden>
+                Disconnect Wallet
+            </button>
+
+            <div id="walletStatus" class="wallet-status">
+                Wallet belum terhubung.
+            </div>
+
+            <div id="walletInfo" class="wallet-info" hidden>
+                <div class="wallet-info-item">
+                    <span>Wallet Address</span>
+                    <strong id="walletAddress">-</strong>
+                </div>
+
+                <div class="wallet-info-item">
+                    <span>Network</span>
+                    <strong id="walletNetwork">-</strong>
+                </div>
+
+                <div class="wallet-info-item">
+                    <span>Chain ID</span>
+                    <strong id="walletChainId">-</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="wallet-notice">
+            <strong>Informasi Demo</strong>
+            <p>
+                Koneksi wallet ini hanya digunakan untuk mengakses
+                informasi akun MetaMask. Penerbitan kartu digital,
+                IPFS, dan smart contract ERC-1155 belum diaktifkan.
+            </p>
+        </section>
+    </main>
+
+    <script src="js/wallet.js"></script>
+</body>
+</html>

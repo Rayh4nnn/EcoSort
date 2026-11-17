@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Kartu Digital | EcoSort</title>
+    <link rel="stylesheet" href="css/galeri.css">
+</head>
+<body>
+
+    <header class="gl-header">
+        <a href="index.html" class="gl-logo">♻ EcoSort</a>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="kartu.html">Preview Kartu</a>
+            <a href="klasifikasi.html" class="gl-nav-button">Buat Kartu</a>
+            <a href="wallet.html">Wallet</a>
+        </nav>
+    </header>
+
+    <main class="gl-container">
+
+        <section class="gl-heading">
+            <span class="gl-eyebrow">ECOSORT COLLECTION</span>
+            <h1>Galeri Kartu Digital</h1>
+            <p>
+                Kumpulan kartu digital dari sampah yang telah melalui
+                proses review dan kurasi.
+            </p>
+        </section>
+
+        <section class="gl-summary">
+            <div class="gl-summary-card">
+                <span>Total Koleksi</span>
+                <strong id="totalCards">0</strong>
+            </div>
+
+            <div class="gl-summary-card">
+                <span>Sudah Dikurasi</span>
+                <strong id="approvedCards">0</strong>
+            </div>
+
+            <div class="gl-summary-card">
+                <span>Demo Minting</span>
+                <strong id="demoMintedCards">0</strong>
+            </div>
+
+            <div class="gl-summary-card">
+                <span>Terbit di Blockchain</span>
+                <strong id="mintedCards">0</strong>
+            </div>
+        </section>
+
+        <section class="gl-collection">
+
+            <div class="gl-collection-heading">
+                <div>
+                    <h2>Koleksi Saya</h2>
+                    <p>Kartu yang berhasil disimpan setelah proses kurasi.</p>
+                </div>
+
+                <a href="klasifikasi.html" class="gl-create-button">
+                    + Buat Kartu Baru
+                </a>
+            </div>
+
+            <div class="gl-filters">
+                <div class="gl-filter-group">
+                    <label for="categoryFilter">Kategori</label>
+                    <select id="categoryFilter">
+                        <option value="all">Semua Kategori</option>
+                        <option value="organik">Organik</option>
+                        <option value="plastik">Plastik</option>
+                        <option value="kertas">Kertas</option>
+                    </select>
+                </div>
+
+                <div class="gl-filter-group">
+                    <label for="statusFilter">Status Kartu</label>
+                    <select id="statusFilter">
+                        <option value="all">Semua Status</option>
+                        <option value="waiting">Menunggu Minting</option>
+                        <option value="demo">Demo Minting</option>
+                    </select>
+                </div>
+
+                <button type="button" id="resetFilter" class="gl-reset-button">
+                    Reset Filter
+                </button>
+            </div>
+
+            <p id="filterResult" class="gl-filter-result"></p>
+
+            <div id="galleryGrid" class="gl-grid"></div>
+
+            <div id="emptyState" class="gl-empty" hidden>
+                <div class="gl-empty-icon">♻</div>
+                <h3>Belum Ada Koleksi</h3>
+                <p>
+                    Kartu digital yang telah disetujui akan muncul
+                    di halaman ini.
+                </p>
+                <a href="klasifikasi.html">Mulai Buat Kartu</a>
+            </div>
+
+            <div id="noFilterResult" class="gl-empty" hidden>
+                <div class="gl-empty-icon">⌕</div>
+                <h3>Kartu Tidak Ditemukan</h3>
+                <p>Tidak ada kartu yang sesuai dengan filter pilihanmu.</p>
+                <button type="button" id="clearFilterButton">
+                    Tampilkan Semua Kartu
+                </button>
+            </div>
+
+        </section>
+
+        <p id="galleryMessage" class="gl-message"></p>
+
+    </main>
+
+    <footer class="gl-footer">
+        © 2026 EcoSort. Small Actions, Greener Future.
+    </footer>
+
+    <script src="js/galeri.js"></script>
+</body>
+</html>

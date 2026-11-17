@@ -1,0 +1,42 @@
+# Secrets — JANGAN pernah commit file ini
+.env
+*.env
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Model weights (besar, disimpan terpisah)
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Hardhat artifacts (di-generate ulang)
+blockchain/artifacts/
+blockchain/cache/
+blockchain/typechain-types/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+

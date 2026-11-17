@@ -1,0 +1,677 @@
+
+/* =========================================
+   ECOSORT - MINT DIGITAL CARD
+   File: css/mint.css
+========================================= */
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    background: #f7f9f7;
+    color: #26352b;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+========================================= */
+
+.mint-header {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-bottom: 1px solid #e8eee9;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.mint-logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #1d3525;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.mint-logo span {
+    color: #4a9b61;
+}
+
+.mint-nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.mint-nav a {
+    color: #59665c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.mint-nav a:hover {
+    color: #39864e;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.mint-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 65px 25px 80px;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.mint-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.mint-label {
+    display: inline-block;
+    padding: 7px 16px;
+    background: #e5f4e8;
+    color: #39864e;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 18px;
+}
+
+.mint-heading h1 {
+    font-size: 38px;
+    font-weight: 750;
+    color: #1d3525;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.mint-heading p {
+    max-width: 580px;
+    margin: 0 auto;
+    color: #7a857d;
+    font-size: 15px;
+}
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.mint-card {
+    background: #ffffff;
+    border: 1px solid #e9eee9;
+    border-radius: 17px;
+    padding: 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px rgba(31, 58, 38, 0.035);
+}
+
+.mint-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #263b2c;
+    margin-bottom: 24px;
+}
+
+/* =========================================
+   EMPTY CARD
+========================================= */
+
+.mint-empty {
+    padding: 35px 20px;
+    background: #f7f9f7;
+    border: 1px dashed #cbd8cd;
+    border-radius: 12px;
+    text-align: center;
+    color: #89948b;
+    font-size: 14px;
+}
+
+/* =========================================
+   SELECTED DIGITAL CARD
+========================================= */
+
+.selected-card {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 20px;
+    background: #f8faf8;
+    border: 1px solid #edf1ed;
+    border-radius: 14px;
+}
+
+.selected-card img {
+    width: 230px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 11px;
+    background: #e8eee9;
+    flex-shrink: 0;
+}
+
+.selected-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.category-tag {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 30px;
+    background: #e2f2e5;
+    color: #39864e;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.selected-card-info h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #293c2e;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.selected-card-info p {
+    color: #77837a;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 13px;
+}
+
+.selected-card-info small {
+    display: block;
+    color: #9aa39c;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   WALLET INFORMATION
+========================================= */
+
+.mint-wallet-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.mint-wallet-info > div {
+    padding: 18px;
+    background: #f8faf8;
+    border: 1px solid #edf1ed;
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mint-wallet-info span {
+    color: #89948b;
+    font-size: 12px;
+}
+
+.mint-wallet-info strong {
+    color: #2d4534;
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   WALLET CONNECT BUTTON
+========================================= */
+
+.mint-connect-button {
+    width: 100%;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #263e2d;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mint-connect-button:hover {
+    background: #385e42;
+    transform: translateY(-2px);
+}
+
+.mint-connect-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================
+   SMART CONTRACT STATUS
+========================================= */
+
+.contract-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    background: #fff8e9;
+    border: 1px solid #f2e6c9;
+    border-radius: 11px;
+    margin-bottom: 23px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #e6a638;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.contract-status strong {
+    display: block;
+    color: #8a651f;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.contract-status p {
+    color: #9a845b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   MINT METADATA INFORMATION
+========================================= */
+
+.mint-metadata {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.mint-metadata > div {
+    padding: 17px;
+    background: #f8faf8;
+    border: 1px solid #edf1ed;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mint-metadata span {
+    color: #89948b;
+    font-size: 12px;
+}
+
+.mint-metadata strong {
+    color: #344b39;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+/* =========================================
+   MINT BUTTON
+========================================= */
+
+.mint-button {
+    width: 100%;
+    padding: 15px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #4a9b61;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mint-button:hover:not(:disabled) {
+    background: #367e4a;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(74, 155, 97, 0.2);
+}
+
+.mint-button:disabled {
+    background: #cbd6cd;
+    color: #f9faf9;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================================
+   METADATA LINK
+========================================= */
+
+.metadata-back {
+    display: block;
+    width: fit-content;
+    margin: 18px auto 0;
+    color: #428d57;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.metadata-back:hover {
+    color: #245e35;
+}
+
+/* =========================================
+   MINT NOTICE
+========================================= */
+
+.mint-notice {
+    margin-top: 18px;
+    padding: 13px 16px;
+    background: #f2f6f2;
+    border-radius: 9px;
+    color: #77847a;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* =========================================
+   MINTING SIMULATION RESULT
+========================================= */
+
+.mint-result {
+    margin-top: 24px;
+    padding: 25px;
+    border: 1px solid #cfe8d4;
+    border-radius: 14px;
+    background: #f3faf4;
+    animation: mintResultFade 0.45s ease;
+}
+
+.mint-result h3 {
+    color: #247a3d;
+    font-size: 20px;
+    margin-bottom: 9px;
+}
+
+.mint-result > p {
+    color: #52665a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mint-result-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.mint-result-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e8f0e9;
+    border-radius: 10px;
+    min-width: 0;
+}
+
+.mint-result-info span {
+    color: #89948b;
+    font-size: 12px;
+}
+
+.mint-result-info strong {
+    color: #263b2b;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.mint-demo-warning {
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 8px;
+    background: #fff4df;
+    color: #8a5b12 !important;
+    font-size: 12px !important;
+    line-height: 1.7;
+}
+
+/* =========================================
+   BACK TO GALLERY
+========================================= */
+
+.back-gallery {
+    display: inline-block;
+    margin-top: 10px;
+    color: #4a8e5b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.back-gallery:hover {
+    color: #245e35;
+    transform: translateX(-4px);
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes mintResultFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .mint-header {
+        padding: 0 5%;
+    }
+
+    .mint-nav {
+        gap: 20px;
+    }
+
+    .mint-container {
+        padding: 50px 20px 65px;
+    }
+
+    .mint-heading h1 {
+        font-size: 32px;
+    }
+
+    .mint-card {
+        padding: 24px;
+    }
+
+    .selected-card {
+        gap: 18px;
+    }
+
+    .selected-card img {
+        width: 180px;
+        height: 165px;
+    }
+
+    .mint-wallet-info,
+    .mint-metadata,
+    .mint-result-info {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 550px) {
+
+    .mint-header {
+        min-height: 68px;
+        padding: 0 18px;
+    }
+
+    .mint-logo {
+        font-size: 23px;
+    }
+
+    .mint-nav {
+        gap: 13px;
+    }
+
+    .mint-nav a {
+        font-size: 12px;
+    }
+
+    .mint-container {
+        padding: 40px 15px 55px;
+    }
+
+    .mint-heading {
+        margin-bottom: 30px;
+    }
+
+    .mint-heading h1 {
+        font-size: 27px;
+    }
+
+    .mint-heading p {
+        font-size: 13px;
+    }
+
+    .mint-card {
+        padding: 20px 16px;
+        border-radius: 13px;
+    }
+
+    .mint-card h2 {
+        font-size: 17px;
+        margin-bottom: 18px;
+    }
+
+    .selected-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px;
+    }
+
+    .selected-card img {
+        width: 100%;
+        height: 210px;
+    }
+
+    .selected-card-info h3 {
+        font-size: 17px;
+    }
+
+    .mint-wallet-info,
+    .mint-metadata,
+    .mint-result-info {
+        grid-template-columns: 1fr;
+    }
+
+    .mint-wallet-info > div,
+    .mint-metadata > div {
+        padding: 14px;
+    }
+
+    .mint-connect-button,
+    .mint-button {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .mint-result {
+        padding: 18px;
+    }
+
+    .mint-result h3 {
+        font-size: 18px;
+    }
+
+    .back-gallery {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+
+    .mint-header {
+        padding: 0 12px;
+    }
+
+    .mint-nav {
+        gap: 9px;
+    }
+
+    .mint-nav a {
+        font-size: 11px;
+    }
+
+    .mint-heading h1 {
+        font-size: 24px;
+    }
+
+    .mint-card {
+        padding: 16px 13px;
+    }
+}
