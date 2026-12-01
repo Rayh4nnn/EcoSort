@@ -26,7 +26,7 @@ class ClassifierResult(BaseModel):
 class Suggestion(BaseModel):
     category: str
     confidence: float
-    agreement: bool
+    agreement: Optional[bool] = None
 
 
 class Explanation(BaseModel):

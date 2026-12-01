@@ -16,7 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const totalCards = document.getElementById("totalCards");
     const approvedCards = document.getElementById("approvedCards");
-    const demoMintedCards = document.getElementById("demoMintedCards");
     const mintedCards = document.getElementById("mintedCards");
 
     const categoryFilter = document.getElementById("categoryFilter");
@@ -79,85 +78,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==========================================
-    // 4. MEMBACA DATA DEMO MINTING
-    // ==========================================
-
-    function getDemoMintData() {
-        const savedData = sessionStorage.getItem("ecosortMintDemo");
-
-        if (!savedData) {
-            return null;
-        }
-
-        try {
-            return JSON.parse(savedData);
-        } catch (error) {
-            console.error("Data demo minting tidak valid:", error);
-            return null;
-        }
-    }
-
-
-    // ==========================================
-    // 5. MENENTUKAN STATUS KARTU
+    // 4. MENENTUKAN STATUS KARTU
     // ==========================================
 
     function getCardStatus(card) {
-        return card.demoMint ? "demo" : "waiting";
-
-        if (
-            demoData &&
-            demoData.category &&
-            String(card.category).toLowerCase() ===
-            String(demoData.category).toLowerCase()
-        ) {
-
-            // Hanya satu kartu terbaru dengan kategori yang sama
-            // yang ditampilkan sebagai demo minting.
-            const matchingCards = allCards.filter(item =>
-                String(item.category).toLowerCase() ===
-                String(demoData.category).toLowerCase()
-            );
-
-            const newestMatchingCard = matchingCards[0];
-
-            if (
-                newestMatchingCard &&
-                newestMatchingCard.id === card.id
-            ) {
-                return "demo";
-            }
+        if (card && card.tokenId && card.tokenId !== "null" && String(card.tokenId).trim() !== "") {
+            return "onchain";
         }
-
         return "waiting";
     }
 
 
     // ==========================================
-    // 6. MEMPERBARUI STATISTIK
+    // 5. MEMPERBARUI STATISTIK
     // ==========================================
 
+    function updateStatistics() {
+        const publishedCount = allCards.filter(card => {
+            return getCardStatus(card) === "onchain";
+        }).length;
 
-function updateStatistics() {
-
-    const demoCount = allCards.filter(card => {
-        return Boolean(card.demoMint);
-    }).length;
-
-    totalCards.textContent = allCards.length;
-    approvedCards.textContent = allCards.length;
-    demoMintedCards.textContent = demoCount;
-
-    // Belum ada transaksi blockchain sungguhan.
-    mintedCards.textContent = "0";
-}
+        if (totalCards) totalCards.textContent = allCards.length;
+        if (approvedCards) approvedCards.textContent = allCards.length;
+        if (mintedCards) mintedCards.textContent = publishedCount;
+    }
 
 
     // ==========================================
-    // 7. MEMBUAT ELEMEN KARTU
+    // 6. MEMBUAT ELEMEN KARTU
     // ==========================================
 
-    function createCardElement(card, index, demoData) {
+    function createCardElement(card, index) {
 
         const article = document.createElement("article");
         article.className = "gl-card";
@@ -203,6 +154,29 @@ function updateStatistics() {
             card.sortingGuide || "Belum ada panduan pemilahan.";
 
 
+        // Info on-chain (sisa kuota & link transaksi)
+        const onChainInfo = document.createElement("div");
+        onChainInfo.className = "gl-card-onchain-info";
+
+        if (statusType === "onchain") {
+            const quotaSpan = document.createElement("span");
+            quotaSpan.className = "gl-card-quota";
+            quotaSpan.dataset.tokenId = String(card.tokenId);
+            quotaSpan.textContent = card.maxSupply ? `Sisa kuota: - / ${card.maxSupply}` : "";
+            onChainInfo.appendChild(quotaSpan);
+
+            if (card.txHash && window.EcoSortWeb3 && window.EcoSortWeb3.txUrl) {
+                const txLink = document.createElement("a");
+                txLink.className = "gl-card-tx-link";
+                txLink.href = window.EcoSortWeb3.txUrl(card.txHash);
+                txLink.target = "_blank";
+                txLink.rel = "noopener noreferrer";
+                txLink.textContent = "Lihat Transaksi ↗";
+                onChainInfo.appendChild(txLink);
+            }
+        }
+
+
         // Informasi status
         const footer = document.createElement("div");
         footer.className = "gl-card-footer";
@@ -211,9 +185,9 @@ function updateStatistics() {
         const status = document.createElement("span");
         status.className = "gl-card-status";
 
-        if (statusType === "demo") {
-            status.classList.add("gl-status-demo");
-            status.textContent = "DEMO MINTING";
+        if (statusType === "onchain") {
+            status.classList.add("gl-status-onchain");
+            status.textContent = "SUDAH TERBIT #" + card.tokenId;
         } else {
             status.classList.add("gl-status-waiting");
             status.textContent = "MENUNGGU MINTING";
@@ -257,11 +231,17 @@ function updateStatistics() {
             sessionStorage.setItem("ecosortImage", card.image || "");
             sessionStorage.setItem("ecosortFileName", card.fileName || "");
 
-            // Menyimpan identitas kartu yang dipilih.
-            // Berguna untuk menghubungkan preview dengan proses minting.
+            // Menyimpan data kartu lengkap untuk preview dan minting
             sessionStorage.setItem(
                 "ecosortSelectedCard",
-                JSON.stringify(card)
+                JSON.stringify({
+                    ...card,
+                    id: card.id,
+                    tokenId: card.tokenId,
+                    imageHash: card.imageHash,
+                    metadataCid: card.metadataCid,
+                    maxSupply: card.maxSupply
+                })
             );
 
             window.location.href = "kartu.html";
@@ -269,10 +249,44 @@ function updateStatistics() {
         });
 
 
-        body.append(category, title, description, footer, button);
+        body.append(category, title, description, onChainInfo, footer, button);
         article.append(image, body);
 
         return article;
+    }
+
+
+    // ==========================================
+    // 7. MEMBACA INFO ON-CHAIN SECARA PARALEL
+    // ==========================================
+
+    async function loadOnChainCardInfos(cards) {
+        if (!window.EcoSortWeb3 || !window.EcoSortWeb3.getCardInfo) return;
+
+        const onChainCards = cards.filter(c => getCardStatus(c) === "onchain");
+        if (onChainCards.length === 0) return;
+
+        const BATCH_SIZE = 5;
+        for (let i = 0; i < onChainCards.length; i += BATCH_SIZE) {
+            const batch = onChainCards.slice(i, i + BATCH_SIZE);
+            await Promise.allSettled(
+                batch.map(async (card) => {
+                    try {
+                        const info = await window.EcoSortWeb3.getCardInfo(card.tokenId);
+                        if (info && info.maxSupply > 0) {
+                            const quotaEls = galleryGrid.querySelectorAll(
+                                `.gl-card-quota[data-token-id="${card.tokenId}"]`
+                            );
+                            quotaEls.forEach((el) => {
+                                el.textContent = `Sisa kuota ${info.remaining} / ${info.maxSupply}`;
+                            });
+                        }
+                    } catch (_) {
+                        // Jangan memblokir atau menampilkan error jika RPC gagal
+                    }
+                })
+            );
+        }
     }
 
 
@@ -330,11 +344,14 @@ function updateStatistics() {
             " dari " + allCards.length + " kartu.";
 
 
-            filteredCards.forEach((card, index) => {
-                galleryGrid.appendChild(
-                    createCardElement(card, index)
-                );
-            });
+        filteredCards.forEach((card, index) => {
+            galleryGrid.appendChild(
+                createCardElement(card, index)
+            );
+        });
+
+        // Muat info on-chain secara paralel tanpa memblokir render awal
+        loadOnChainCardInfos(filteredCards);
 
     }
 

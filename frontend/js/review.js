@@ -483,6 +483,7 @@
             });
 
             sessionStorage.setItem("ecosortReview", JSON.stringify(reviewData));
+            sessionStorage.removeItem("ecosortSelectedCard");
 
             // Kirim event custom agar galeri-storage.js menyimpannya ke IndexedDB
             document.dispatchEvent(new CustomEvent("ecosort:approved", { detail: reviewData }));

@@ -38,6 +38,7 @@ body {
     color: #526458;
     font-size: 14px;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .dc-back:hover {
@@ -74,7 +75,7 @@ body {
     font-size: 15px;
 }
 
-.dc-demo-notice {
+.dc-notice {
     background: #fff8e8;
     border: 1px solid #f1dfb7;
     border-radius: 12px;
@@ -82,7 +83,7 @@ body {
     margin-bottom: 40px;
 }
 
-.dc-demo-notice span {
+.dc-notice span {
     display: inline-block;
     color: #a16c1b;
     font-size: 12px;
@@ -90,10 +91,23 @@ body {
     margin-bottom: 6px;
 }
 
-.dc-demo-notice p {
+.dc-notice p {
     color: #786440;
     font-size: 13px;
     line-height: 1.6;
+}
+
+.dc-notice.dc-notice-onchain {
+    background: #e8f5ec;
+    border-color: #badfc5;
+}
+
+.dc-notice.dc-notice-onchain span {
+    color: #247a3d;
+}
+
+.dc-notice.dc-notice-onchain p {
+    color: #3b6147;
 }
 
 .dc-content {

@@ -58,6 +58,7 @@
     let isCuratorUser = false;
     let onChainCardInfo = null;
     let isTransacting = false;
+    const locallyMintedEditions = new Set();
 
     // ==========================================
     // 1. DATABASE HELPER (INDEXEDDB)
@@ -353,6 +354,25 @@
                 console.warn("Gagal membaca info kartu on-chain:", err);
             }
 
+            // Jika maxSupply == 0, anggap data belum terbaca: ulangi pembacaan hingga 5 kali dengan jeda 2 detik
+            if (!onChainCardInfo || onChainCardInfo.maxSupply === 0) {
+                mintButton.disabled = true;
+                mintButton.textContent = "Membaca Data...";
+                mintNotice.textContent = "Membaca data kartu dari blockchain...";
+                for (let retry = 0; retry < 5; retry++) {
+                    await new Promise((resolve) => setTimeout(resolve, 2000));
+                    try {
+                        const info = await window.EcoSortWeb3.getCardInfo(selectedCardData.tokenId);
+                        if (info && info.maxSupply > 0) {
+                            onChainCardInfo = info;
+                            editionInfoCol.hidden = false;
+                            remainingBadge.textContent = `${info.remaining} / ${info.maxSupply}`;
+                            break;
+                        }
+                    } catch (_) {}
+                }
+            }
+
             mintButton.textContent = "Cetak Edisi (Mint)";
 
             if (!connectedAccount) {
@@ -361,15 +381,26 @@
                 return;
             }
 
-            if (onChainCardInfo && !onChainCardInfo.active) {
-                mintButton.disabled = true;
-                mintNotice.textContent = "Kartu ini sedang dinonaktifkan oleh administrator kontrak.";
-                return;
+            // Anggap kartu "dinonaktifkan" atau "kuota habis" hanya jika onChainCardInfo.maxSupply > 0
+            if (onChainCardInfo && onChainCardInfo.maxSupply > 0) {
+                if (!onChainCardInfo.active) {
+                    mintButton.disabled = true;
+                    mintNotice.textContent = "Kartu ini sedang dinonaktifkan oleh administrator kontrak.";
+                    return;
+                }
+
+                if (onChainCardInfo.remaining <= 0) {
+                    mintButton.disabled = true;
+                    mintNotice.textContent = "Kuota edisi untuk kartu ini sudah habis tercetak.";
+                    return;
+                }
             }
 
-            if (onChainCardInfo && onChainCardInfo.remaining <= 0) {
+            // Cek penanda lokal edisi yang sudah dicetak pada sesi ini tanpa menunggu balanceOf
+            const localMintKey = connectedAccount ? `${connectedAccount.toLowerCase()}:${selectedCardData.tokenId}` : "";
+            if (localMintKey && locallyMintedEditions.has(localMintKey)) {
                 mintButton.disabled = true;
-                mintNotice.textContent = "Kuota edisi untuk kartu ini sudah habis tercetak.";
+                mintNotice.textContent = "Wallet ini sudah memiliki edisi kartu ini.";
                 return;
             }
 
@@ -457,11 +488,12 @@
                 }
 
                 const onSent = (txHash) => {
-                    mintNotice.textContent = "Transaksi dikirim, menunggu konfirmasi blok...";
+                    const url = window.EcoSortWeb3 ? window.EcoSortWeb3.txUrl(txHash) : `https://sepolia.etherscan.io/tx/${txHash}`;
+                    mintNotice.innerHTML = `Transaksi dikirim, menunggu konfirmasi blok... <a href="${url}" target="_blank" rel="noopener" style="color: #247a3d; text-decoration: underline; font-weight: 600;">Lihat di Etherscan ↗</a>`;
                     mintButton.textContent = "Menunggu Konfirmasi Blok...";
                 };
 
-                const { tokenId, txHash } = await window.EcoSortWeb3.createCard(
+                let { tokenId, txHash } = await window.EcoSortWeb3.createCard(
                     {
                         category: selectedCardData.category,
                         maxSupply,
@@ -470,6 +502,37 @@
                     },
                     onSent
                 );
+
+                // Jika tokenId null atau kosong, panggil findTokenIdByImageHash(imageHash)
+                if (!tokenId || tokenId === "null" || String(tokenId).trim() === "") {
+                    if (imageHash && window.EcoSortWeb3.findTokenIdByImageHash) {
+                        try {
+                            const foundId = await window.EcoSortWeb3.findTokenIdByImageHash(imageHash);
+                            if (foundId) {
+                                tokenId = foundId;
+                            }
+                        } catch (_) {}
+                    }
+                }
+
+                // Jika tetap tidak ada, JANGAN simpan tokenId (jangan pernah menyimpan string "null")
+                if (!tokenId || tokenId === "null" || String(tokenId).trim() === "") {
+                    resultHeading.textContent = "Penerbitan Terkirim!";
+                    resultSubheading.textContent = "Transaksi penerbitan kartu telah dikirim ke Ethereum Sepolia.";
+                    resultStatus.textContent = "Menunggu Sinkronisasi Token ID";
+                    resultStatus.style.color = "#8a651f";
+                    resultTokenLabel.textContent = "Token ID";
+                    resultTokenId.textContent = "Belum Terbaca";
+                    editionNumberRow.hidden = true;
+                    resultWallet.textContent = window.EcoSortWeb3.shortAddress(connectedAccount);
+                    txEtherscanLink.href = window.EcoSortWeb3.txUrl(txHash);
+                    mintResult.hidden = false;
+
+                    mintNotice.textContent = "Transaksi berhasil, tetapi Token ID belum terbaca. Muat ulang halaman lalu klik Terbitkan lagi untuk sinkronisasi.";
+                    mintButton.disabled = false;
+                    mintButton.textContent = originalButtonText;
+                    return;
+                }
 
                 // Tampilkan hasil sukses on-chain terlebih dahulu
                 resultHeading.textContent = "Penerbitan Kartu Berhasil!";
@@ -488,6 +551,23 @@
                 // Pisahkan penyimpanan lokal: jika updateCardInDatabase gagal, tetap tampilkan sukses on-chain
                 selectedCardData.tokenId = String(tokenId);
                 selectedCardData.txHash = txHash;
+
+                // Catat ke riwayat lokal ecosortHistory (maks 200 entri)
+                try {
+                    if (window.EcoSortWeb3 && window.EcoSortWeb3.saveToHistory) {
+                        window.EcoSortWeb3.saveToHistory({
+                            type: "create",
+                            account: connectedAccount,
+                            tokenId: String(tokenId),
+                            editionNumber: null,
+                            txHash: txHash,
+                            timestamp: Date.now()
+                        });
+                    }
+                } catch (histErr) {
+                    console.warn("Gagal mencatat riwayat penerbitan ke localStorage:", histErr);
+                }
+
                 try {
                     await updateCardInDatabase(selectedCardData);
                     sessionStorage.setItem("ecosortSelectedCard", JSON.stringify(selectedCardData));
@@ -559,9 +639,12 @@
         mintNotice.textContent = "Menunggu konfirmasi di MetaMask...";
         mintButton.textContent = "Menunggu Wallet...";
 
+        const previousMinted = (onChainCardInfo && onChainCardInfo.minted) || 0;
+
         try {
             const onSent = (txHash) => {
-                mintNotice.textContent = "Transaksi dikirim, menunggu konfirmasi blok...";
+                const url = window.EcoSortWeb3 ? window.EcoSortWeb3.txUrl(txHash) : `https://sepolia.etherscan.io/tx/${txHash}`;
+                mintNotice.innerHTML = `Transaksi dikirim, menunggu konfirmasi blok... <a href="${url}" target="_blank" rel="noopener" style="color: #247a3d; text-decoration: underline; font-weight: 600;">Lihat di Etherscan ↗</a>`;
                 mintButton.textContent = "Mencetak Edisi (Pending)...";
             };
 
@@ -569,6 +652,11 @@
                 selectedCardData.tokenId,
                 onSent
             );
+
+            // Simpan penanda lokal agar updateActionState langsung memperlakukan sebagai sudah memiliki edisi
+            if (connectedAccount && selectedCardData.tokenId) {
+                locallyMintedEditions.add(`${connectedAccount.toLowerCase()}:${selectedCardData.tokenId}`);
+            }
 
             // Tampilkan hasil sukses
             resultHeading.textContent = "Pencetakan Edisi Berhasil!";
@@ -592,6 +680,36 @@
             mintNotice.textContent = editionNumber
                 ? `Selamat! Edisi #${editionNumber} dari kartu #${selectedCardData.tokenId} berhasil dicetak!`
                 : `Selamat! Edisi kartu #${selectedCardData.tokenId} berhasil dicetak!`;
+
+            // Catat ke riwayat lokal ecosortHistory (maks 200 entri)
+            try {
+                if (window.EcoSortWeb3 && window.EcoSortWeb3.saveToHistory) {
+                    window.EcoSortWeb3.saveToHistory({
+                        type: "mint",
+                        account: connectedAccount,
+                        tokenId: String(selectedCardData.tokenId),
+                        editionNumber: editionNumber ? String(editionNumber) : null,
+                        txHash: txHash,
+                        timestamp: Date.now()
+                    });
+                }
+            } catch (histErr) {
+                console.warn("Gagal mencatat riwayat mint ke localStorage:", histErr);
+            }
+
+            // Ulangi getCardInfo hingga 10 kali (jeda 2 detik) sampai info.minted lebih besar dari nilai sebelum mint
+            for (let attempt = 0; attempt < 10; attempt++) {
+                await new Promise((resolve) => setTimeout(resolve, 2000));
+                try {
+                    const info = await window.EcoSortWeb3.getCardInfo(selectedCardData.tokenId);
+                    if (info && info.minted > previousMinted) {
+                        onChainCardInfo = info;
+                        editionInfoCol.hidden = false;
+                        remainingBadge.textContent = `${info.remaining} / ${info.maxSupply}`;
+                        break;
+                    }
+                } catch (_) {}
+            }
 
             await updateActionState();
         } catch (err) {

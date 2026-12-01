@@ -18,6 +18,8 @@ class Settings:
         self.use_mock_ai: bool = os.getenv("USE_MOCK_AI", "true").lower() == "true"
         self.yolo_model_path: str = os.getenv("YOLO_MODEL_PATH", "../models/yolo_waste.pt")
         self.cnn_model_path: str = os.getenv("CNN_MODEL_PATH", "../models/cnn_waste.pt")
+        self.yolo_threshold: float = float(os.getenv("YOLO_THRESHOLD", "0.5"))
+        self.cnn_threshold: float = float(os.getenv("CNN_THRESHOLD", "0.8"))
 
         # LLM
         self.gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")

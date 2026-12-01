@@ -14,12 +14,11 @@
             EcoSort
         </a>
 
-        <a href="review.html" class="dc-back">← Kembali ke Review</a>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <a href="galeri.html" class="dc-back">← Kembali ke Galeri</a>
+            <a href="mint.html" id="mintLink" class="dc-primary-button" style="padding: 9px 16px; font-size: 13px; text-decoration: none;">Persiapkan Minting →</a>
+        </div>
     </header>
-
-    <a href="mint.html" class="hr-primary-button">
-    Persiapkan Minting →
-    </a>
 
     <main class="dc-container">
 
@@ -32,11 +31,10 @@
             </p>
         </section>
 
-        <div class="dc-demo-notice">
-            <span>DEMO PREVIEW</span>
-            <p>
-                Kartu ini belum diterbitkan ke blockchain.
-                IPFS dan smart contract belum terhubung.
+        <div class="dc-notice" id="cardNotice">
+            <span id="noticeBadge">PREVIEW KARTU</span>
+            <p id="noticeText">
+                Belum ada kartu dipilih. Pilih kartu dari Galeri.
             </p>
         </div>
 
@@ -77,7 +75,7 @@
 
                     <div class="dc-card-footer">
                         <span>ECOSORT COLLECTION</span>
-                        <span>NOT MINTED</span>
+                        <span id="cardMintBadge">NOT MINTED</span>
                     </div>
 
                 </div>
@@ -133,17 +131,27 @@
 
                     <div class="dc-metadata-row">
                         <span>Storage</span>
-                        <strong>IPFS (Belum Terhubung)</strong>
+                        <strong id="metaStorage">IPFS</strong>
                     </div>
 
                     <div class="dc-metadata-row">
                         <span>Token ID</span>
-                        <strong>Belum tersedia</strong>
+                        <strong id="metaTokenId">Belum tersedia</strong>
+                    </div>
+
+                    <div class="dc-metadata-row">
+                        <span id="metaMintedLabel">Edisi Tercetak</span>
+                        <strong id="metaMinted">-</strong>
+                    </div>
+
+                    <div class="dc-metadata-row">
+                        <span id="metaQuotaLabel">Sisa Kuota</span>
+                        <strong id="metaQuota">-</strong>
                     </div>
 
                     <div class="dc-metadata-row">
                         <span>IPFS CID</span>
-                        <strong>Belum tersedia</strong>
+                        <strong id="metaCid">Belum tersedia</strong>
                     </div>
                 </div>
 
@@ -167,7 +175,13 @@
         <p>© 2026 EcoSort. Small Actions, Greener Future.</p>
     </footer>
 
-            <!-- Library untuk mengubah HTML menjadi gambar PNG -->
+        <!-- Ethers & Web3 Scripts -->
+        <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+        <script src="js/config.js"></script>
+        <script src="js/contract-abi.js"></script>
+        <script src="js/web3.js"></script>
+
+        <!-- Library untuk mengubah HTML menjadi gambar PNG -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
         <!-- JavaScript EcoSort -->

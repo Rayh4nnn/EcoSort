@@ -65,6 +65,12 @@ function handleImage(file) {
 
     clearError();
 
+    // Hapus data alur sebelumnya dari sessionStorage
+    sessionStorage.removeItem("ecosortSelectedCard");
+    sessionStorage.removeItem("ecosortReview");
+    sessionStorage.removeItem("ecosortAI");
+    sessionStorage.removeItem("ecosortAIFor");
+
     // Validasi format gambar
     if (!ALLOWED_TYPES.includes(file.type)) {
         showError("Format file tidak didukung. Gunakan JPG, JPEG, atau PNG.");

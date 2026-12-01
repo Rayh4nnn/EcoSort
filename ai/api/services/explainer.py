@@ -60,9 +60,18 @@ _FALLBACK: dict[str, dict[str, str]] = {
         ),
     },
     "Tidak dikenali": {
-        "description": "Kategori sampah belum dapat dikenali oleh sistem.",
-        "sorting_guide": "Hubungi petugas atau kurator untuk penanganan lebih lanjut.",
-        "impact": "Pemilahan yang tepat membantu lingkungan tetap bersih.",
+        "description": (
+            "Jenis sampah pada gambar ini tidak dapat dipastikan secara otomatis "
+            "oleh sistem karena tingkat keyakinan model belum mencukupi."
+        ),
+        "sorting_guide": (
+            "Kurator perlu memeriksa foto dan menentukan kategori sampah "
+            "(Organik, Plastik, atau Kertas) serta panduan pemilahannya secara manual."
+        ),
+        "impact": (
+            "Verifikasi manual oleh kurator memastikan kartu edukasi yang diterbitkan "
+            "tetap akurat dan membantu pemilahan sampah yang tepat."
+        ),
     },
 }
 
@@ -76,7 +85,11 @@ async def get_explanation(category: str) -> dict:
     """
     Panggil Gemini API untuk mendapat penjelasan JSON.
     Timeout 8 detik. Jika gagal/key kosong → fallback statis.
+    Untuk kategori "Tidak dikenali", selalu gunakan template umum tanpa memanggil LLM.
     """
+    if category == "Tidak dikenali":
+        return _fallback(category)
+
     settings = get_settings()
     if not settings.gemini_api_key:
         return _fallback(category)

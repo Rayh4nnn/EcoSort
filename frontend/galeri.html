@@ -42,12 +42,7 @@
             </div>
 
             <div class="gl-summary-card">
-                <span>Demo Minting</span>
-                <strong id="demoMintedCards">0</strong>
-            </div>
-
-            <div class="gl-summary-card">
-                <span>Terbit di Blockchain</span>
+                <span>Sudah Terbit</span>
                 <strong id="mintedCards">0</strong>
             </div>
         </section>
@@ -81,7 +76,7 @@
                     <select id="statusFilter">
                         <option value="all">Semua Status</option>
                         <option value="waiting">Menunggu Minting</option>
-                        <option value="demo">Demo Minting</option>
+                        <option value="onchain">Sudah Terbit</option>
                     </select>
                 </div>
 
@@ -123,6 +118,10 @@
         © 2026 EcoSort. Small Actions, Greener Future.
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3.js"></script>
     <script src="js/galeri.js"></script>
 </body>
 </html>

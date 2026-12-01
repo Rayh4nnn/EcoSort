@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -25,8 +24,8 @@
             <span class="wallet-label">BLOCKCHAIN INTEGRATION</span>
             <h1>Connect Your Wallet</h1>
             <p>
-                Hubungkan wallet MetaMask untuk mempersiapkan
-                penerbitan kartu digital EcoSort ke blockchain.
+                Hubungkan wallet MetaMask untuk melihat koleksi
+                kartu digital EcoSort Anda di blockchain Sepolia.
             </p>
         </section>
 
@@ -35,8 +34,8 @@
 
             <h2>MetaMask Wallet</h2>
             <p class="wallet-description">
-                Hubungkan wallet MetaMask untuk melihat informasi
-                akun dan jaringan blockchain yang digunakan.
+                Hubungkan wallet MetaMask untuk melihat koleksi,
+                riwayat minting, dan informasi akun Anda.
             </p>
 
             <button id="connectWallet" class="wallet-button">
@@ -66,19 +65,67 @@
                     <span>Chain ID</span>
                     <strong id="walletChainId">-</strong>
                 </div>
+
+                <div class="wallet-info-item">
+                    <span>Saldo ETH</span>
+                    <strong id="walletBalance">-</strong>
+                </div>
             </div>
         </section>
 
-        <section class="wallet-notice">
-            <strong>Informasi Demo</strong>
-            <p>
-                Koneksi wallet ini hanya digunakan untuk mengakses
-                informasi akun MetaMask. Penerbitan kartu digital,
-                IPFS, dan smart contract ERC-1155 belum diaktifkan.
-            </p>
+        <!-- Peringatan jaringan (muncul jika bukan Sepolia) -->
+        <div id="networkWarning" class="wallet-network-warning" hidden>
+            <strong>⚠ Jaringan Salah</strong>
+            <p>Wallet Anda tidak terhubung ke Sepolia. Data di halaman ini tetap dibaca dari Sepolia, tetapi pindah ke Sepolia agar Anda dapat menerbitkan atau mencetak kartu.</p>
+            <button id="switchSepolia" class="wallet-sepolia-btn">Pindah ke Sepolia</button>
+        </div>
+
+        <!-- Koleksi Saya -->
+        <section id="collectionSection" class="wallet-section" hidden>
+            <h2>Koleksi Saya</h2>
+            <div id="collectionLoading" class="wallet-loading" hidden>
+                Memuat koleksi…
+            </div>
+            <div id="collectionError" class="wallet-error" hidden>
+                <p id="collectionErrorMsg">Gagal memuat koleksi.</p>
+                <button id="collectionRetry" class="wallet-retry-btn">Coba lagi</button>
+            </div>
+            <div id="collectionEmpty" class="wallet-collection-empty" hidden>
+                Belum memiliki kartu. Mint kartu pertamamu dari halaman <a href="mint.html">Mint</a>.
+            </div>
+            <div id="collectionGrid" class="wallet-collection-grid"></div>
+        </section>
+
+        <!-- Riwayat Transaksi -->
+        <section id="historySection" class="wallet-section" hidden>
+            <h2>Riwayat Transaksi</h2>
+            <div id="historyLoading" class="wallet-loading" hidden>
+                Memuat riwayat…
+            </div>
+            <div id="historyError" class="wallet-error" hidden>
+                <p id="historyErrorMsg">Gagal memuat riwayat.</p>
+                <button id="historyRetry" class="wallet-retry-btn">Coba lagi</button>
+            </div>
+            <div id="historyFallback" class="wallet-history-fallback" hidden>
+                <p id="historyFallbackMsg">Riwayat transaksi on-chain tidak dapat dimuat saat ini (layanan RPC publik membatasi data lama).</p>
+                <button id="historyFallbackRetry" class="wallet-retry-btn">Coba lagi</button>
+                <div class="wallet-history-owned-cards">
+                    <h3>Kartu yang dimiliki:</h3>
+                    <div id="historyOwnedList"></div>
+                </div>
+            </div>
+            <div id="historyNote" class="wallet-history-note" hidden></div>
+            <div id="historyEmpty" class="wallet-history-empty" hidden>
+                Belum ada riwayat transaksi.
+            </div>
+            <div id="historyList" class="wallet-history-table"></div>
         </section>
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/contract-abi.js"></script>
+    <script src="js/web3.js"></script>
     <script src="js/wallet.js"></script>
 </body>
 </html>
