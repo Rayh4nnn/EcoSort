@@ -17,9 +17,9 @@ def decide_suggestion(
     cnn_threshold: float = 0.8,
 ) -> Dict:
     """
-    Aturan suggestion:
-    - Confidence YOLO teratas >= yolo_threshold -> pakai kelas YOLO.
-    - Jika tidak, confidence CNN >= cnn_threshold -> pakai kelas CNN.
+    Aturan suggestion ("CNN dulu"):
+    - Confidence CNN >= cnn_threshold -> pakai kelas CNN.
+    - Jika tidak, confidence YOLO teratas >= yolo_threshold -> pakai kelas YOLO.
     - Selain itu -> category "Tidak dikenali" (confidence = nilai tertinggi yang ada).
     - agreement = (kelas YOLO teratas == kelas CNN) bila YOLO punya deteksi, selain itu None.
     """
@@ -39,12 +39,12 @@ def decide_suggestion(
         yolo_conf = 0.0
         agreement = None
 
-    if top_det is not None and yolo_conf >= yolo_threshold:
-        category = yolo_label
-        confidence = yolo_conf
-    elif cnn_conf >= cnn_threshold:
+    if cnn_conf >= cnn_threshold:
         category = cnn_label
         confidence = cnn_conf
+    elif top_det is not None and yolo_conf >= yolo_threshold:
+        category = yolo_label
+        confidence = yolo_conf
     else:
         category = "Tidak dikenali"
         confidence = max(yolo_conf, cnn_conf)

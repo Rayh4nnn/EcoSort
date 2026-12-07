@@ -29,27 +29,27 @@ def _make_jpeg(size=(200, 200)) -> bytes:
     return buf.getvalue()
 
 
-# ── 1. Aturan keputusan (murni, tanpa model) ───────────────────────────────────
+# ── 1. Aturan keputusan (murni, tanpa model — "CNN dulu") ─────────────────────
 
-def test_decision_yolo_above_threshold_agrees():
-    dets = [{"label": "Plastik", "confidence": 0.72, "bbox": [10, 10, 100, 100]}]
-    clf = {"label": "Plastik", "confidence": 0.65, "scores": {"Organik": 0.2, "Plastik": 0.65, "Kertas": 0.15}}
-    sug = decide_suggestion(dets, clf, yolo_threshold=0.5, cnn_threshold=0.8)
-    assert sug == {"category": "Plastik", "confidence": 0.72, "agreement": True}
-
-
-def test_decision_yolo_above_threshold_disagrees():
+def test_decision_cnn_above_threshold_wins_over_yolo_disagreement():
     dets = [{"label": "Kertas", "confidence": 0.55, "bbox": [10, 10, 100, 100]}]
-    clf = {"label": "Plastik", "confidence": 0.91, "scores": {"Organik": 0.04, "Plastik": 0.91, "Kertas": 0.05}}
+    clf = {"label": "Organik", "confidence": 0.97, "scores": {"Organik": 0.97, "Plastik": 0.0, "Kertas": 0.03}}
     sug = decide_suggestion(dets, clf, yolo_threshold=0.5, cnn_threshold=0.8)
-    assert sug == {"category": "Kertas", "confidence": 0.55, "agreement": False}
+    assert sug == {"category": "Organik", "confidence": 0.97, "agreement": False}
 
 
-def test_decision_yolo_below_threshold_falls_back_to_cnn():
-    dets = [{"label": "Organik", "confidence": 0.40, "bbox": [10, 10, 100, 100]}]
+def test_decision_cnn_above_threshold_agrees_with_yolo():
+    dets = [{"label": "Plastik", "confidence": 0.72, "bbox": [10, 10, 100, 100]}]
     clf = {"label": "Plastik", "confidence": 0.85, "scores": {"Organik": 0.1, "Plastik": 0.85, "Kertas": 0.05}}
     sug = decide_suggestion(dets, clf, yolo_threshold=0.5, cnn_threshold=0.8)
-    assert sug == {"category": "Plastik", "confidence": 0.85, "agreement": False}
+    assert sug == {"category": "Plastik", "confidence": 0.85, "agreement": True}
+
+
+def test_decision_cnn_below_threshold_falls_back_to_yolo():
+    dets = [{"label": "Plastik", "confidence": 0.72, "bbox": [10, 10, 100, 100]}]
+    clf = {"label": "Organik", "confidence": 0.65, "scores": {"Organik": 0.65, "Plastik": 0.25, "Kertas": 0.10}}
+    sug = decide_suggestion(dets, clf, yolo_threshold=0.5, cnn_threshold=0.8)
+    assert sug == {"category": "Plastik", "confidence": 0.72, "agreement": False}
 
 
 def test_decision_no_yolo_detections_cnn_above_threshold():
@@ -135,7 +135,7 @@ def test_classify_real_mode_with_mocked_models_and_bbox_scaling(client, monkeypa
         assert data["mock"] is False
         assert data["models"]["detector"] == "yolo_waste.pt"
         assert data["models"]["classifier"] == "mobilenetv2"
-        assert data["suggestion"] == {"category": "Plastik", "confidence": 0.91, "agreement": True}
+        assert data["suggestion"] == {"category": "Plastik", "confidence": 0.88, "agreement": True}
         # Pastikan gambar inferensi diperkecil maksimal sisi 1280
         inf_img_arg = m_det.call_args[0][0]
         assert max(inf_img_arg.size) == 1280

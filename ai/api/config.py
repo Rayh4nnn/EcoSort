@@ -24,6 +24,7 @@ class Settings:
         # LLM
         self.gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
         self.llm_model: str = os.getenv("LLM_MODEL", "gemini-1.5-flash")
+        self.gemini_timeout: float = float(os.getenv("GEMINI_TIMEOUT", "25"))
 
         # IPFS
         self.pinata_jwt: str = os.getenv("PINATA_JWT", "")

@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 
 import httpx
 
@@ -84,7 +85,9 @@ def _fallback(category: str) -> dict:
 async def get_explanation(category: str) -> dict:
     """
     Panggil Gemini API untuk mendapat penjelasan JSON.
-    Timeout 8 detik. Jika gagal/key kosong → fallback statis.
+    Timeout diatur lewat GEMINI_TIMEOUT (bawaan 25 detik).
+    Jika status 429/503, coba ulang 1 kali setelah jeda 1,5 detik.
+    Jika gagal/key kosong → fallback statis.
     Untuk kategori "Tidak dikenali", selalu gunakan template umum tanpa memanggil LLM.
     """
     if category == "Tidak dikenali":
@@ -94,26 +97,48 @@ async def get_explanation(category: str) -> dict:
     if not settings.gemini_api_key:
         return _fallback(category)
 
+    timeout = float(
+        getattr(settings, "gemini_timeout", os.getenv("GEMINI_TIMEOUT", "25"))
+    )
+
     prompt = (
         f"Kamu adalah asisten edukasi lingkungan untuk pelajar Indonesia. "
         f"Berikan penjelasan singkat tentang sampah kategori '{category}' dalam Bahasa Indonesia, "
-        f"maksimal 120 kata total. Balas HANYA dengan JSON valid (tanpa markdown fence) dengan field: "
+        f"maksimal 120 kata total. Balas HANYA dengan JSON valid dengan field: "
         f'"description" (apa itu), "sorting_guide" (cara memilah), "impact" (dampak daur ulang).'
     )
 
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{settings.llm_model}:generateContent?key={settings.gemini_api_key}"
+        f"{settings.llm_model}:generateContent"
     )
+    headers = {
+        "x-goog-api-key": settings.gemini_api_key,
+        "Content-Type": "application/json",
+    }
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.3, "maxOutputTokens": 300},
+        "generationConfig": {
+            "temperature": 0.3,
+            "maxOutputTokens": 450,
+            "responseMimeType": "application/json",
+        },
     }
 
     try:
-        async with httpx.AsyncClient(timeout=8.0) as client:
-            resp = await client.post(url, json=payload)
-            resp.raise_for_status()
+        async with httpx.AsyncClient(timeout=timeout) as client:
+            for attempt in range(2):
+                resp = await client.post(url, headers=headers, json=payload)
+                if resp.status_code in (429, 503) and attempt == 0:
+                    logger.warning(
+                        "Gemini HTTP %s, mencoba ulang sekali setelah 1.5 detik.",
+                        resp.status_code,
+                    )
+                    await asyncio.sleep(1.5)
+                    continue
+                resp.raise_for_status()
+                break
+
             data = resp.json()
             text = (
                 data["candidates"][0]["content"]["parts"][0]["text"]
@@ -126,11 +151,22 @@ async def get_explanation(category: str) -> dict:
             parsed = json.loads(text)
             return {
                 "source": "llm",
-                "description": parsed.get("description", ""),
-                "sorting_guide": parsed.get("sorting_guide", ""),
-                "impact": parsed.get("impact", ""),
+                "description": str(parsed.get("description", "")),
+                "sorting_guide": str(parsed.get("sorting_guide", "")),
+                "impact": str(parsed.get("impact", "")),
             }
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("Gemini explanation failed (%s), using fallback.", exc)
+    except httpx.HTTPStatusError as exc:
+        status_code = exc.response.status_code if exc.response is not None else "?"
+        body_snippet = (
+            (exc.response.text or "")[:300] if exc.response is not None else ""
+        )
+        logger.warning(
+            "Gemini gagal: %s: HTTP %s - %s",
+            type(exc).__name__,
+            status_code,
+            body_snippet,
+        )
         return _fallback(category)
-
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("Gemini gagal: %s: %s", type(exc).__name__, exc)
+        return _fallback(category)
