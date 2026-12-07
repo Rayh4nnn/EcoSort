@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Code coverage report for contracts\EcoSortCards1155.sol</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+<body>
+<div class='wrapper'>
+  <div class='pad1'>
+    <h1>
+      <a href="../index.html">all files</a> / <a href="index.html">contracts/</a> EcoSortCards1155.sol
+    </h1>
+    <div class='clearfix'>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Statements</span>
+        <span class='fraction'>24/24</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">89.47% </span>
+        <span class="quiet">Branches</span>
+        <span class='fraction'>34/38</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Functions</span>
+        <span class='fraction'>12/12</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">100% </span>
+        <span class="quiet">Lines</span>
+        <span class='fraction'>33/33</span>
+      </div>
+    </div>
+  </div>
+  <div class='status-line high'></div>
+<pre><table class="coverage">
+<tr><td class="line-count quiet">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215</td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">36×</span>
+<span class="cline-any cline-yes">34×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">33×</span>
+<span class="cline-any cline-yes">33×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">28×</span>
+<span class="cline-any cline-yes">27×</span>
+<span class="cline-any cline-yes">25×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">14×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-yes">6×</span>
+<span class="cline-any cline-yes">12×</span>
+<span class="cline-any cline-yes">10×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">22×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">26×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">25×</span>
+<span class="cline-any cline-yes">25×</span>
+<span class="cline-any cline-yes">24×</span>
+<span class="cline-any cline-yes">22×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+&nbsp;
+import "@openzeppelin/contracts/token/ERC1155/ERC1155.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+&nbsp;
+/**
+ * @title EcoSortCards1155
+ * @notice Kartu edukasi pemilahan sampah (soulbound ERC-1155).
+ *         Kategori: 0 = Organik, 1 = Plastik, 2 = Kertas.
+ *         Kartu non-transferable: transfer antar wallet di-revert.
+ *         Mint dan distribusi oleh kurator tetap diizinkan.
+ */
+contract EcoSortCards1155 is ERC1155, Ownable, ReentrancyGuard {
+    // ─── State ────────────────────────────────────────────────────────────────
+&nbsp;
+    struct Card {
+        uint8   category;
+        uint256 maxSupply;
+        uint256 minted;
+        bytes32 imageHash;
+        string  uri;
+        bool    active;
+    }
+&nbsp;
+    uint256 public nextTokenId = 1;
+&nbsp;
+    mapping(uint256 =&gt; Card)    public cards;
+    mapping(address =&gt; bool)    public curators;
+    mapping(bytes32 =&gt; bool)    public usedImageHash;
+&nbsp;
+    /// @dev wallet → tokenId → sudah punya edisi?
+    mapping(address =&gt; mapping(uint256 =&gt; bool)) private _hasMinted;
+&nbsp;
+    // ─── Events ───────────────────────────────────────────────────────────────
+&nbsp;
+    event CardCreated(
+        uint256 indexed tokenId,
+        uint8           category,
+        uint256         maxSupply,
+        bytes32         imageHash,
+        string          uri,
+        address indexed curator
+    );
+&nbsp;
+    event EditionMinted(
+        uint256 indexed tokenId,
+        address indexed to,
+        uint256         editionNumber
+    );
+&nbsp;
+    event CuratorUpdated(address indexed account, bool status);
+    event CardActiveChanged(uint256 indexed tokenId, bool active);
+&nbsp;
+    // ─── Errors ───────────────────────────────────────────────────────────────
+&nbsp;
+    error NotCurator();
+    error NotOwner();
+    error InvalidCategory();
+    error InvalidMaxSupply();
+    error ImageHashUsed();
+    error CardNotActive();
+    error QuotaExceeded();
+    error AlreadyMinted();
+    error InvalidTokenId();
+    error SoulboundTransfer();
+&nbsp;
+    // ─── Constructor ──────────────────────────────────────────────────────────
+&nbsp;
+    constructor() ERC1155("") Ownable(msg.sender) {}
+&nbsp;
+    // ─── Modifiers ────────────────────────────────────────────────────────────
+&nbsp;
+    modifier onlyCurator() {
+        if (!curators[msg.sender]) revert NotCurator();
+        _;
+    }
+&nbsp;
+    // ─── Admin ────────────────────────────────────────────────────────────────
+&nbsp;
+    /**
+     * @notice Tambah atau cabut status kurator.
+     */
+    function setCuratorStatus(address account, bool status) external onlyOwner {
+        curators[account] = status;
+        emit CuratorUpdated(account, status);
+    }
+&nbsp;
+    /**
+     * @notice Aktifkan atau nonaktifkan kartu (mencegah mint baru).
+     */
+    function setCardActive(uint256 tokenId, bool active) external onlyOwner {
+        if (<span class="branch-0 cbranch-no" title="branch not covered" >tokenId == 0</span> || tokenId &gt;= nextTokenId) revert InvalidTokenId();
+        cards[tokenId].active = active;
+        emit CardActiveChanged(tokenId, active);
+    }
+&nbsp;
+    // ─── Core ─────────────────────────────────────────────────────────────────
+&nbsp;
+    /**
+     * @notice Kurator membuat kartu baru.
+     * @param category  0 = Organik, 1 = Plastik, 2 = Kertas
+     * @param maxSupply Jumlah edisi, harus antara 1 dan 1000 (inklusif)
+     * @param imageHash SHA-256 gambar asli (satu gambar = satu kartu)
+     * @param tokenUri  URI metadata (ipfs://&lt;metadataCid&gt;)
+     */
+    function createCard(
+        uint8   category,
+        uint256 maxSupply,
+        bytes32 imageHash,
+        string  calldata tokenUri
+    ) external onlyCurator returns (uint256 tokenId) {
+        if (category &gt; 2)                       revert InvalidCategory();
+        if (maxSupply == 0 || maxSupply &gt; 1000) revert InvalidMaxSupply();
+        if (usedImageHash[imageHash])           revert ImageHashUsed();
+&nbsp;
+        usedImageHash[imageHash] = true;
+&nbsp;
+        tokenId = nextTokenId++;
+        cards[tokenId] = Card({
+            category:  category,
+            maxSupply: maxSupply,
+            minted:    0,
+            imageHash: imageHash,
+            uri:       tokenUri,
+            active:    true
+        });
+&nbsp;
+        emit CardCreated(tokenId, category, maxSupply, imageHash, tokenUri, msg.sender);
+    }
+&nbsp;
+    /**
+     * @notice Siapa pun bisa mint satu edisi dari kartu yang aktif.
+     *         Syarat: kartu aktif, kuota belum habis, belum pernah mint kartu ini.
+     */
+    function mintEdition(uint256 tokenId) external <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant {
+        _doMint(tokenId, msg.sender);
+    }
+&nbsp;
+    /**
+     * @notice Kurator mendistribusikan edisi ke banyak wallet sekaligus.
+     *         Setiap penerima harus memenuhi syarat yang sama dengan mintEdition.
+     */
+    function distribute(
+        uint256   tokenId,
+        address[] calldata recipients
+    ) external onlyCurator <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant {
+        uint256 len = recipients.length;
+        for (uint256 i = 0; i &lt; len; ) {
+            _doMint(tokenId, recipients[i]);
+            unchecked { ++i; }
+        }
+    }
+&nbsp;
+    // ─── View ─────────────────────────────────────────────────────────────────
+&nbsp;
+    /**
+     * @notice Sisa kuota edisi yang bisa di-mint.
+     */
+    function remaining(uint256 tokenId) external view returns (uint256) {
+        return cards[tokenId].maxSupply - cards[tokenId].minted;
+    }
+&nbsp;
+    /**
+     * @notice Cek apakah alamat terdaftar sebagai kurator.
+     */
+    function isCurator(address account) external view returns (bool) {
+        return curators[account];
+    }
+&nbsp;
+    /**
+     * @notice URI metadata token; override ERC-1155 standar.
+     */
+    function uri(uint256 tokenId) public view override returns (string memory) {
+        return cards[tokenId].uri;
+    }
+&nbsp;
+    // ─── Soulbound — blokir transfer antar wallet ─────────────────────────────
+&nbsp;
+    /**
+     * @dev Override _update untuk memblokir transfer.
+     *      Mint (from == address(0)) dan burn (to == address(0)) tetap boleh.
+     *      Distribusi oleh kurator juga mint, bukan transfer, sehingga aman.
+     */
+    function _update(
+        address from,
+        address to,
+        uint256[] memory ids,
+        uint256[] memory values
+    ) internal override {
+        // Blokir transfer: keduanya bukan address(0)
+        if (from != address(0) &amp;&amp; to != address(0)) revert SoulboundTransfer();
+        super._update(from, to, ids, values);
+    }
+&nbsp;
+    // ─── Internal ─────────────────────────────────────────────────────────────
+&nbsp;
+    function _doMint(uint256 tokenId, address to) internal {
+        if (<span class="branch-0 cbranch-no" title="branch not covered" >tokenId == 0</span> || tokenId &gt;= nextTokenId) revert InvalidTokenId();
+&nbsp;
+        Card storage card = cards[tokenId];
+        if (!card.active)              revert CardNotActive();
+        if (card.minted &gt;= card.maxSupply) revert QuotaExceeded();
+        if (_hasMinted[to][tokenId])   revert AlreadyMinted();
+&nbsp;
+        _hasMinted[to][tokenId] = true;
+        card.minted++;
+&nbsp;
+        _mint(to, tokenId, 1, "");
+&nbsp;
+        emit EditionMinted(tokenId, to, card.minted);
+    }
+}
+&nbsp;</pre></td></tr>
+</table></pre>
+<div class='push'></div><!-- for sticky footer -->
+</div><!-- /wrapper -->
+<div class='footer quiet pad2 space-top1 center small'>
+  Code coverage
+  generated by <a href="http://istanbul-js.org/" target="_blank">istanbul</a> at Mon Dec 07 2026 11:59:38 GMT+0800 (Central Indonesia Time)
+</div>
+</div>
+<script src="../prettify.js"></script>
+<script>
+window.onload = function () {
+        if (typeof prettyPrint === 'function') {
+            prettyPrint();
+        }
+};
+</script>
+<script src="../sorter.js"></script>
+</body>
+</html>
