@@ -5,6 +5,30 @@ EcoSort adalah aplikasi edukasi pemilahan sampah yang menggabungkan:
 - **AI Backend** (FastAPI + YOLOv8 + MobileNetV2 + Gemini LLM + Pinata IPFS) untuk klasifikasi gambar sampah
 - **Smart Contract** (ERC-1155 Solidity, Sepolia) untuk kartu edukasi digital yang bisa di-mint
 
+## Tangkapan Layar Aplikasi
+
+Berikut tiga tangkapan layar aplikasi yang dijalankan secara lokal. Semua gambar memakai **data demo** (foto contoh `plastik.jpg`) dan tidak memuat NIM, data pribadi, atau kredensial.
+
+### 1. Halaman Utama (`frontend/index.html`)
+
+<img src="docs/screenshots/beranda.jpg" alt="Halaman utama EcoSort" width="820">
+
+Halaman beranda EcoSort: navigasi ke Tentang, Kategori, Cara Kerja, Galeri dan Wallet, serta tombol **Mulai Klasifikasi** sebagai pintu masuk fitur utama.
+
+### 2. Hasil Klasifikasi AI (`frontend/hasil.html`)
+
+<img src="docs/screenshots/hasil-klasifikasi.jpg" alt="Halaman hasil klasifikasi AI" width="820">
+
+Layar fitur inti: hasil deteksi YOLO (`yolo_waste.pt`, kotak pembatas "Plastik 80%") dan klasifikasi CNN (`mobilenetv2`, Plastik 93%), lengkap dengan tingkat keyakinan dan rincian probabilitas tiap kategori (Organik 1%, Plastik 93%, Kertas 5%).
+
+### 3. Preview Kartu Digital (`frontend/kartu.html`)
+
+<img src="docs/screenshots/kartu-digital.jpg" alt="Halaman preview kartu digital" width="820">
+
+Layar hasil integrasi blockchain: kartu edukasi yang sudah terbit on-chain di Ethereum Sepolia (Token ID #7), menampilkan gambar, kategori, deskripsi dan panduan pemilahan dari hasil kurasi.
+
+> Gambar di atas boleh dipakai untuk katalog publik AI dan Blockchain.
+
 ## Struktur Folder
 
 ```
@@ -15,7 +39,7 @@ EcoSort/
 │   ├── models/        # File model terlatih (.pt) — TIDAK di-commit
 │   └── training/      # Notebook pelatihan YOLO & CNN + hasil evaluasi
 ├── blockchain/        # Smart contract Hardhat (Solidity, test, deploy)
-├── docs/              # Spesifikasi dan skrip demo
+├── docs/              # Spesifikasi, laporan, skrip demo, tangkapan layar
 └── sample-images/     # Foto sampah contoh untuk demo
 ```
 
